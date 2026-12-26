@@ -99,6 +99,39 @@ section{padding:56px 0 8px}
 .photo-band figcaption{position:absolute;left:14px;bottom:12px;background:rgba(13,23,48,.85);color:#f7f1df;padding:6px 12px;border-radius:10px;font-size:.86rem;font-weight:700}
 @media(min-width:820px){.photo-band img{height:340px}}
 
+/* 코스 지도 */
+.map-layout{display:grid;gap:16px;margin-top:28px;align-items:start}
+@media(min-width:920px){.map-layout{grid-template-columns:1.45fr .85fr}}
+.map-card{background:linear-gradient(160deg,#f7efD8,#efe2c0);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(20,33,61,.10)}
+.map-stage{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+.map-stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;z-index:3;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fffdf7;background:var(--navy);color:var(--gold2);font-family:"Noto Serif KR",serif;font-weight:900;font-size:1.12rem;cursor:pointer;box-shadow:0 5px 14px rgba(13,23,48,.4);display:grid;place-items:center;padding:0;transition:transform .18s,background .18s}
+.pin:hover{transform:translate(-50%,-50%) scale(1.1)}
+.pin.active{background:var(--red);color:#fff;transform:translate(-50%,-50%) scale(1.22);box-shadow:0 0 0 4px var(--gold),0 8px 18px rgba(126,16,25,.45);z-index:4}
+.pin .pin-label{position:absolute;top:50px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,253,247,.94);color:#1c1a16;border:1px solid #e0cf9f;border-radius:999px;padding:2px 9px;font-family:"Noto Sans KR",sans-serif;font-size:.8rem;font-weight:900;line-height:1.35;pointer-events:none}
+.pin.label-up .pin-label{top:auto;bottom:50px}
+.pin.active .pin-label{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:560px){.map-stage{aspect-ratio:10/11}.pin{width:42px;height:42px;font-size:1rem}.pin .pin-label{top:46px;font-size:.72rem;padding:1px 7px}.pin.label-up .pin-label{top:auto;bottom:46px}html[lang="en"] .pin .pin-label{display:none}}
+.map-note{margin:10px 4px 2px;font-size:.86rem;color:#6b6252;font-weight:700}
+.map-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.map-chips button{min-height:42px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
+.map-chips button b{color:var(--red);margin-right:5px}
+.map-chips button.active{background:var(--navy);border-color:var(--navy);color:#f7f1df}
+.map-chips button.active b{color:var(--gold2)}
+.map-detail{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 14px 34px rgba(20,33,61,.08)}
+.map-detail .d-head{display:flex;gap:14px;align-items:center}
+.d-num{flex:none;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Noto Serif KR",serif;font-weight:900;font-size:1.4rem;box-shadow:0 0 0 3px var(--gold)}
+.map-detail h3{margin:0;font-family:"Noto Serif KR",serif;font-size:1.55rem;line-height:1.25}
+.map-detail .d-meta{margin:2px 0 0;color:var(--muted);font-size:.88rem;font-weight:700}
+.map-detail .d-sum{margin:14px 0 4px;font-size:1.02rem;font-weight:700}
+.map-detail .part p{color:var(--muted)}
+.d-nav{display:flex;gap:9px;align-items:center;margin-top:20px}
+.d-nav button{min-height:48px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+@media (prefers-color-scheme:dark){.d-nav button{border-color:var(--gold2)}}
+.d-nav button:disabled{opacity:.35;cursor:default}
+.d-progress{margin:0 auto;font-weight:900;color:var(--muted);font-size:.92rem}
+.d-open{width:100%;justify-content:center;margin-top:12px;background:var(--navy);color:#f7f1df}
+
 /* 이용 방법 */
 .steps{display:grid;gap:14px;margin-top:28px}
 @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -162,7 +195,7 @@ footer a{color:var(--gold2);font-weight:700}
       <p class="lead" data-i18n="lead">안내판의 설명이 아닙니다. 정조대왕의 복장을 갖추고 행궁을 지켜온 나광열이, 정조 1인칭의 목소리로 여덟 곳의 이야기를 들려드립니다. 역사 해설에 드라마 속 그 장면, 그리고 아이와 함께 푸는 상소 미션까지.</p>
       <div class="hero-cta">
         <button class="btn btn-gold" type="button" id="sampleBtn"><span data-i18n="sample">무료 샘플 준비 중</span></button>
-        <a class="btn btn-ghost" href="#course" data-i18n="seeCourse">코스 살펴보기</a>
+        <a class="btn btn-ghost" href="#map" data-i18n="seeCourse">코스 살펴보기</a>
       </div>
       <div class="hero-meta">
         <span data-i18n="meta1">8개 트랙 · 총 40분 내외</span>
@@ -179,6 +212,123 @@ footer a{color:var(--gold2);font-weight:700}
 </header>
 
 <main class="wrap">
+
+  <section id="map">
+    <div class="sec-head">
+      <span class="kicker" data-i18n="mapKicker">코스 지도</span>
+      <h2 data-i18n="mapTitle">지도에서 눌러 보고, 동선대로 걸으세요</h2>
+      <p data-i18n="mapDesc">1번 신풍루에서 출발해 번호 순서대로 이동하면 행궁을 한 바퀴 도는 추천 동선이 완성됩니다. 지도 위 번호를 누르면 그 장소의 이야기가 열립니다.</p>
+    </div>
+
+    <div class="map-layout">
+      <div>
+        <div class="map-card">
+          <div class="map-stage" id="mapStage">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="800" height="600" fill="#f3ead2"/>
+              <!-- 팔달산 (서쪽) -->
+              <path d="M0,0 H150 C110,90 78,160 84,250 C88,340 60,430 96,600 H0 Z" fill="#b7cda6"/>
+              <path d="M0,60 C60,110 44,200 58,290 C68,380 40,470 66,600 H0 Z" fill="#93b184" opacity=".65"/>
+              <text x="34" y="300" font-size="21" font-weight="900" fill="#3f5c36" text-anchor="middle" transform="rotate(-90 34 300)" data-maplabel="hill">팔달산</text>
+              <!-- 행궁 담장 -->
+              <rect x="104" y="62" width="612" height="476" rx="20" fill="#efe3c2" stroke="#bfa76f" stroke-width="5"/>
+              <rect x="118" y="76" width="584" height="448" rx="14" fill="none" stroke="#d8c491" stroke-width="2"/>
+              <!-- 마당 -->
+              <rect x="470" y="196" width="150" height="232" rx="10" fill="#e9dab2"/>
+              <rect x="196" y="176" width="196" height="224" rx="10" fill="#e9dab2"/>
+              <rect x="150" y="404" width="300" height="112" rx="10" fill="#ecdfba"/>
+              <rect x="196" y="84" width="430" height="72" rx="10" fill="#ecdfba"/>
+              <!-- 부속 건물 (무표기) -->
+              <g fill="#e2d2a8" stroke="#bfa76f" stroke-width="2">
+                <rect x="640" y="150" width="56" height="34" rx="4"/><rect x="640" y="440" width="56" height="34" rx="4"/>
+                <rect x="470" y="440" width="64" height="34" rx="4"/><rect x="140" y="196" width="40" height="70" rx="4"/>
+                <rect x="380" y="92" width="58" height="30" rx="4"/><rect x="636" y="250" width="46" height="30" rx="4"/>
+                <rect x="636" y="356" width="46" height="30" rx="4"/><rect x="150" y="440" width="52" height="32" rx="4"/>
+              </g>
+              <!-- 나무 -->
+              <g fill="#7fa36e" opacity=".8">
+                <circle cx="160" cy="120" r="15"/><circle cx="660" cy="104" r="14"/><circle cx="676" cy="512" r="15"/>
+                <circle cx="420" cy="500" r="13"/><circle cx="150" cy="330" r="13"/><circle cx="452" cy="150" r="12"/>
+              </g>
+              <!-- 건물 -->
+              <g stroke="#8a6d3b" stroke-width="2.5">
+                <g><rect x="662" y="282" width="84" height="60" rx="5" fill="#fff8e6"/><rect x="654" y="274" width="100" height="20" rx="6" fill="#a31621"/></g>
+                <g><rect x="544" y="288" width="64" height="48" rx="5" fill="#fff8e6"/><rect x="538" y="281" width="76" height="16" rx="5" fill="#7e1019"/></g>
+                <g><rect x="416" y="288" width="64" height="48" rx="5" fill="#fff8e6"/><rect x="410" y="281" width="76" height="16" rx="5" fill="#7e1019"/></g>
+                <g><rect x="228" y="252" width="120" height="72" rx="5" fill="#fff8e6"/><rect x="218" y="242" width="140" height="24" rx="7" fill="#a31621"/></g>
+                <g><rect x="146" y="342" width="92" height="60" rx="5" fill="#fff8e6"/><rect x="138" y="334" width="108" height="20" rx="6" fill="#1f6f5b"/></g>
+                <g><rect x="238" y="452" width="100" height="56" rx="5" fill="#fff8e6"/><rect x="230" y="444" width="116" height="20" rx="6" fill="#1f6f5b"/></g>
+                <g><rect x="222" y="92" width="132" height="56" rx="5" fill="#fff8e6"/><rect x="212" y="83" width="152" height="22" rx="7" fill="#14213d"/></g>
+                <g><rect x="478" y="70" width="100" height="52" rx="5" fill="#fff8e6"/><rect x="470" y="61" width="116" height="20" rx="6" fill="#14213d"/></g>
+              </g>
+              <!-- 추천 동선 -->
+              <path d="M704,312 L576,312 L448,312 L288,288 L192,372 L288,480 L140,480 L140,120 L288,120 L528,96"
+                    fill="none" stroke="#a31621" stroke-width="5" stroke-dasharray="13 10" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+              <g fill="none" stroke="#a31621" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(640 312) rotate(180)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(512 312) rotate(180)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(368 300) rotate(189)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(240 330) rotate(139)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(240 426) rotate(48)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(214 480) rotate(180)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(140 300) rotate(-90)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(214 120)"/>
+                <path d="M-9,-8 L3,0 L-9,8" transform="translate(408 108) rotate(-6)"/>
+              </g>
+              <!-- 구간 도보 시간 -->
+              <g font-size="18" font-weight="900" fill="#7e1019" text-anchor="middle">
+                <g><rect x="606" y="262" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="640" y="285" data-walk="0">1분</text></g>
+                <g><rect x="478" y="262" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="512" y="285" data-walk="1">1분</text></g>
+                <g><rect x="334" y="246" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="368" y="269" data-walk="2">1분</text></g>
+                <g><rect x="138" y="282" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="172" y="305" data-walk="3">1분</text></g>
+                <g><rect x="304" y="384" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="338" y="407" data-walk="4">2분</text></g>
+                <g><rect x="94" y="286" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="128" y="309" data-walk="5">3분</text></g>
+                <g><rect x="374" y="128" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="408" y="151" data-walk="6">2분</text></g>
+              </g>
+              <text x="704" y="430" font-size="19" font-weight="900" fill="#6b6252" text-anchor="middle" data-maplabel="entrance">입구 · 광장</text>
+              <!-- 방위 -->
+              <g transform="translate(756 46)">
+                <circle r="24" fill="#fffdf7" opacity=".92" stroke="#d8c491" stroke-width="2"/>
+                <path d="M0,-15 L6,4 L0,-1 L-6,4 Z" fill="#a31621"/>
+                <text y="19" font-size="15" font-weight="900" fill="#14213d" text-anchor="middle">N</text>
+              </g>
+            </svg>
+            <!-- 번호 핀 (JS가 이름 라벨을 채움) -->
+            <button type="button" class="pin" data-pin="0" style="left:88%;top:52%" aria-label="1 신풍루">1<span class="pin-label">신풍루</span></button>
+            <button type="button" class="pin" data-pin="1" style="left:72%;top:52%" aria-label="2 좌익문">2<span class="pin-label">좌익문</span></button>
+            <button type="button" class="pin" data-pin="2" style="left:56%;top:52%" aria-label="3 중양문">3<span class="pin-label">중양문</span></button>
+            <button type="button" class="pin" data-pin="3" style="left:36%;top:48%" aria-label="4 봉수당">4<span class="pin-label">봉수당</span></button>
+            <button type="button" class="pin" data-pin="4" style="left:24%;top:62%" aria-label="5 장락당">5<span class="pin-label">장락당</span></button>
+            <button type="button" class="pin label-up" data-pin="5" style="left:36%;top:80%" aria-label="6 복내당">6<span class="pin-label">복내당</span></button>
+            <button type="button" class="pin label-up" data-pin="6" style="left:36%;top:20%" aria-label="7 낙남헌">7<span class="pin-label">낙남헌</span></button>
+            <button type="button" class="pin" data-pin="7" style="left:66%;top:16%" aria-label="8 우화관">8<span class="pin-label">우화관</span></button>
+          </div>
+          <p class="map-note" data-i18n="mapNote">도식 지도입니다. 점선은 추천 동선, 구간 표시는 도보 시간이며 실제 배치를 단순화했습니다.</p>
+        </div>
+        <div class="map-chips" id="mapChips"></div>
+      </div>
+
+      <aside class="map-detail" id="mapDetail" aria-live="polite">
+        <div class="d-head">
+          <span class="d-num" id="dNum">1</span>
+          <div>
+            <h3 id="dName">신풍루</h3>
+            <p class="d-meta" id="dMeta"></p>
+          </div>
+        </div>
+        <p class="d-sum" id="dSum"></p>
+        <div class="part hist"><h4 data-i18n="dHistLabel">역사 해설</h4><p id="dHist"></p></div>
+        <div class="part drama"><h4 data-i18n="dDramaLabel">드라마 속 그 장면</h4><p id="dDrama"></p></div>
+        <div class="part mission"><h4 data-i18n="dMissionLabel">상소 미션</h4><p id="dMission"></p></div>
+        <div class="d-nav">
+          <button type="button" id="dPrev" data-i18n="dPrev">← 이전</button>
+          <p class="d-progress" id="dProgress">1 / 8</p>
+          <button type="button" id="dNext" data-i18n="dNext">다음 →</button>
+        </div>
+        <button type="button" class="btn d-open" id="dOpen" data-i18n="dOpen">이 트랙 자세히 보기</button>
+      </aside>
+    </div>
+  </section>
 
   <section id="course">
     <div class="sec-head">
@@ -319,12 +469,113 @@ TRACKS.forEach(function(t,i){
   list.appendChild(d);
 });
 
+/* 코스 지도 */
+var MAP_NAMES={
+ ko:["신풍루","좌익문","중양문","봉수당","장락당","복내당","낙남헌","우화관"],
+ en:["Sinpungnu","Jwaikmun","Jungyangmun","Bongsudang","Jangrakdang","Boknaedang","Naknamheon","Uhwagwan"],
+ ja:["新豊楼","左翊門","中陽門","奉寿堂","長楽堂","福内堂","洛南軒","于華館"],
+ zh:["新丰楼","左翊门","中阳门","奉寿堂","长乐堂","福内堂","洛南轩","于华馆"]};
+var MAP_LABELS={
+ ko:{hill:"팔달산",entrance:"입구 · 광장",time:"약 5분",free:"무료 샘플 예정",walk:"분"},
+ en:{hill:"Paldalsan",entrance:"Entrance · Plaza",time:"~5 min",free:"Free sample planned",walk:" min"},
+ ja:{hill:"八達山",entrance:"入口・広場",time:"約5分",free:"無料サンプル予定",walk:"分"},
+ zh:{hill:"八达山",entrance:"入口 · 广场",time:"约5分钟",free:"免费试听计划",walk:"分钟"}};
+var WALK_TIMES=[1,1,1,1,2,3,2];
+var MAP_SUM={
+ ko:[
+  {s:"행궁의 정문에서 왕이 맞이합니다",h:"'새로운 풍요를 여는 누각' — 수원을 새로운 도시로 키우겠다는 정조의 뜻이 담긴 정문입니다.",d:"『이산』·『옷소매 붉은 끝동』의 궁궐 문 장면과 실제 행궁의 소박함을 비교합니다.",m:"현판 세 글자를 사진으로 남기고, 우리 가족에게 필요한 '새로운 풍요' 한 가지를 말해 보세요."},
+  {s:"두 번째 문, 왕의 행차가 안으로 듭니다",h:"'왼쪽에서 돕는다'는 이름처럼 신하들이 왕을 보좌하던 공간으로 들어가는 길목입니다.",d:"겹겹의 문으로 이어지는 드라마 속 궁궐처럼, 행궁도 삼문 구조의 격식을 갖췄습니다.",m:"문을 지나 뒤를 돌아보세요. 신풍루가 액자처럼 보이는 지점에서 한 컷."},
+  {s:"정조의 친필 현판이 걸린 문",h:"봉수당으로 들어가는 마지막 문으로, 현판 글씨는 정조의 어필로 전해집니다.",d:"붓을 드는 『옷소매 붉은 끝동』의 정조처럼, 실제 정조는 글씨를 사랑한 왕이었습니다.",m:"현판 글씨를 손가락으로 따라 써 보고, 왕의 글씨 기운을 한 단어로 표현해 보세요."},
+  {s:"어머니의 회갑연이 열린 정전",h:"1795년 정조가 어머니 혜경궁 홍씨의 회갑연을 연 행궁의 중심 건물입니다.",d:"『이산』의 회갑연 장면이 바로 이 봉수당을 배경으로 합니다.",m:"함께 온 분께 감사 한마디를 '상소'처럼 올려 보세요."},
+  {s:"혜경궁 홍씨의 처소",h:"'오래도록 즐겁다'는 이름에 어머니의 안녕을 바라는 정조의 마음이 담겼습니다.",d:"엄격한 어른으로 그려지는 드라마 속 혜경궁, 실제 그녀는 『한중록』의 기록자였습니다.",m:"'오래도록 즐겁게' — 오늘 누구에게 전하고 싶은 말인가요?"},
+  {s:"정조가 잠들던 침전",h:"'복이 안으로 들어온다'는 이름처럼, 왕이 하루를 마무리하던 공간입니다.",d:"정조와 덕임의 이야기가 떠오르는 곳, 실제 이곳은 개혁을 구상하던 왕의 밤이 있던 자리입니다.",m:"눈을 감고 10초, 행궁의 소리를 들어 보세요."},
+  {s:"과거시험과 양로연의 무대",h:"과거시험을 치르고 어르신들을 모시는 양로연이 열리던 곳입니다.",d:"드라마 속 과거시험의 긴장감처럼, 실제 시험은 왕이 직접 살피는 자리이기도 했습니다.",m:"왕의 퀴즈 — 정조가 수원에 세운 군사 조직의 이름은? (힌트: 신풍루 앞 의식)"},
+  {s:"사신을 맞이하던 마지막 정거장",h:"외국 사신을 접대하던 건물로, 수원 화성이 세계와 만나는 관문이었습니다.",d:"드라마의 마지막 회처럼 이야기는 닫히지만, 오늘 걸은 길이 그 다음 장면입니다.",m:"오늘의 산책을 한 줄 상소로 남겨 보세요."}],
+ en:[
+  {s:"The king greets you at the main gate",h:"'The pavilion that opens new abundance' — Jeongjo's vision for a new city of Suwon.",d:"Compare the palace gates of Yi San and The Red Sleeve with the modest real Haenggung.",m:"Photograph the three characters on the plaque and name one 'new abundance' your family needs."},
+  {s:"The second gate — the royal procession enters",h:"Its name means 'helping from the left', the way into the officials' quarters.",d:"Like drama palaces of layered gates, the Haenggung kept a three-gate formality.",m:"Pass through and look back — frame Sinpungnu in one shot."},
+  {s:"The gate with King Jeongjo's own calligraphy",h:"The last gate before Bongsudang; its plaque is said to be the king's handwriting.",d:"As in The Red Sleeve, the real Jeongjo loved calligraphy and learning.",m:"Trace the plaque characters with a finger and describe the king's brush in one word."},
+  {s:"The main hall of his mother's 60th birthday feast",h:"In 1795 Jeongjo held Lady Hyegyeong's hwangap feast in this central hall.",d:"The feast scene in Yi San is set right here in Bongsudang.",m:"Offer a word of thanks to your companion, like a petition to the king."},
+  {s:"Lady Hyegyeong's residence",h:"'Long-lasting joy' — a son's wish for his mother's peace.",d:"Strict in dramas, the real Hyegyeong left the memoir Hanjungnok.",m:"'Long-lasting joy' — who would you say it to today?"},
+  {s:"Where King Jeongjo slept",h:"'Fortune enters within' — where the king closed his day and planned reform.",d:"It recalls Jeongjo and Deok-im; in reality it held the king's reforming nights.",m:"Close your eyes for 10 seconds and listen to the palace."},
+  {s:"Stage of state exams and elders' feasts",h:"Where civil service exams were held and elders were honored at banquets.",d:"Like exam scenes in dramas, the king himself reviewed the answers here.",m:"Royal quiz — what was the military unit Jeongjo founded in Suwon? (Hint: the ceremony at Sinpungnu)"},
+  {s:"The final stop — receiving foreign envoys",h:"Where envoys were entertained; Suwon Hwaseong's gateway to the world.",d:"Like a drama finale the story closes — but today's walk is the next scene.",m:"Leave today's walk as a one-line petition."}],
+ ja:[
+  {s:"行宮の正門で王がお迎えします",h:"「新しい豊かさを開く楼閣」— 水原を新しい都市に育てる正祖の志が込められた正門です。",d:"『イ・サン』『袖先赤いクットン』の宮門と、実際の行宮の素朴さを比べます。",m:"扁額の三文字を写真に残し、家族に必要な「新しい豊かさ」を一つ言ってみましょう。"},
+  {s:"二つ目の門、王の行列が中へ入ります",h:"「左から助ける」という名の通り、臣下が王を補佐する空間への入口です。",d:"ドラマの宮殿のように、行宮も三門構造の格式を備えました。",m:"門を過ぎて振り返ってください。新豊楼が額縁のように見える場所で一枚。"},
+  {s:"正祖の直筆扁額が掛かる門",h:"奉寿堂へ入る最後の門で、扁額の文字は正祖の御筆と伝わります。",d:"筆を取る『袖先赤いクットン』の正祖のように、実際の正祖も書を愛した王でした。",m:"扁額の文字を指でなぞり、王の書の気運を一言で表してみましょう。"},
+  {s:"母の還暦祝宴が開かれた正殿",h:"1795年、正祖が母・恵慶宮洪氏の還暦祝宴を開いた行宮の中心です。",d:"『イ・サン』の祝宴場面はまさにこの奉寿堂が舞台です。",m:"一緒に来た方へ感謝の一言を「上疏」のように捧げてみましょう。"},
+  {s:"恵慶宮洪氏の住まい",h:"「長く楽しむ」という名に、母の安寧を願う正祖の心が込められています。",d:"厳格な大人として描かれるドラマの恵慶宮、実際は『閑中録』の記録者でした。",m:"「長く楽しく」— 今日、誰に伝えたい言葉ですか？"},
+  {s:"正祖が眠った寝殿",h:"「福が内に入る」という名の通り、王が一日を締めくくった空間です。",d:"正祖とドギムの物語が浮かぶ場所、実際は改革を構想した王の夜がありました。",m:"目を閉じて10秒、行宮の音を聞いてみましょう。"},
+  {s:"科挙試験と養老宴の舞台",h:"科挙試験を行い、老人を招く養老宴が開かれた場所です。",d:"ドラマの科挙場面の緊張感のように、実際の試験は王が直接見る場でもありました。",m:"王のクイズ — 正祖が水原に作った軍事組織の名は？（ヒント：新豊楼前の儀式）"},
+  {s:"使臣を迎えた最後の停車場",h:"外国の使臣をもてなした建物で、水原華城が世界と出会う関門でした。",d:"ドラマの最終回のように物語は閉じますが、今日歩いた道が次の場面です。",m:"今日の散歩を一行の上疏に残してみましょう。"}],
+ zh:[
+  {s:"国王在行宫正门迎接您",h:"“开启新丰饶的楼阁”——寄托着正祖将水原建成新城市的志向。",d:"将《李祘》《衣袖红镶边》中的宫门与真实行宫的质朴相对照。",m:"拍下匾额三字，说出家人需要的一份“新丰饶”。"},
+  {s:"第二道门，国王仪仗进入内院",h:"如其名“左辅”，是进入臣下辅佐国王空间的通道。",d:"如同剧中层层宫门，行宫也保持三门格局。",m:"穿过门后回头，在新丰楼如画框般的位置拍一张。"},
+  {s:"悬挂正祖亲笔匾额的门",h:"进入奉寿堂的最后一道门，匾额据传为正祖御笔。",d:"如《衣袖红镶边》中提笔的正祖，真实的正祖也热爱书法。",m:"用手指描摹匾额字迹，用一个词形容王的笔意。"},
+  {s:"为母亲举办花甲宴的正殿",h:"1795年正祖在此为母亲惠庆宫洪氏举办花甲宴，是行宫中心。",d:"《李祘》的宴会场面正是以奉寿堂为背景。",m:"像上疏一样，向同行者道一声感谢。"},
+  {s:"惠庆宫洪氏的居所",h:"“长乐”之名寄托着正祖希望母亲安康的心意。",d:"剧中严厉的惠庆宫，真实的她是《闲中录》的记录者。",m:"“长久快乐”——今天想对谁说这句话？"},
+  {s:"正祖就寝的寝殿",h:"如“福内”之名，是国王结束一天、谋划改革的空间。",d:"令人想起正祖与德任的故事，真实的这里是国王构思改革的夜晚。",m:"闭上眼睛10秒，聆听行宫的声音。"},
+  {s:"科举考试与养老宴的舞台",h:"举行科举考试、设养老宴款待老人的地方。",d:"如剧中科举的紧张感，真实考试也由国王亲自审阅。",m:"国王问答——正祖在水原设立的军事组织叫什么？（提示：新丰楼前仪式）"},
+  {s:"迎接使臣的最后一站",h:"接待外国使臣的建筑，是水原华城通向世界的门户。",d:"如电视剧大结局故事落幕，但今天走过的路是下一幕。",m:"把今天的散步写成一行上疏。"}]};
+var selectedTrack=0;
+var pins=document.querySelectorAll('.pin');
+var chipsBox=document.getElementById('mapChips');
+var chips=[];
+for(var ci=0;ci<8;ci++){
+  var chip=document.createElement('button'); chip.type='button'; chip.setAttribute('data-chip',ci);
+  (function(idx){chip.addEventListener('click',function(){selectTrack(idx);});})(ci);
+  chipsBox.appendChild(chip); chips.push(chip);
+}
+function selectTrack(i){
+  selectedTrack=i;
+  pins.forEach(function(p,idx){p.classList.toggle('active',idx===i);p.setAttribute('aria-pressed',idx===i?'true':'false');});
+  chips.forEach(function(c,idx){c.classList.toggle('active',idx===i);c.setAttribute('aria-pressed',idx===i?'true':'false');});
+  renderMapDetail();
+}
+function renderMapDetail(){
+  var lang=currentLang, i=selectedTrack, t=TRACKS[i], sum=MAP_SUM[lang][i], lb=MAP_LABELS[lang];
+  document.getElementById('dNum').textContent=i+1;
+  document.getElementById('dName').textContent=MAP_NAMES[lang][i];
+  document.getElementById('dMeta').textContent=t.hanja+' · '+lb.time+(t.free?' · '+lb.free:'');
+  document.getElementById('dSum').textContent=sum.s;
+  document.getElementById('dHist').textContent=sum.h;
+  document.getElementById('dDrama').textContent=sum.d;
+  document.getElementById('dMission').textContent=sum.m;
+  document.getElementById('dProgress').textContent=(i+1)+' / 8';
+  document.getElementById('dPrev').disabled=(i===0);
+  document.getElementById('dNext').disabled=(i===7);
+}
+function renderMapText(lang){
+  var lb=MAP_LABELS[lang];
+  pins.forEach(function(p,idx){
+    p.querySelector('.pin-label').textContent=MAP_NAMES[lang][idx];
+    p.setAttribute('aria-label',(idx+1)+' '+MAP_NAMES[lang][idx]);
+  });
+  chips.forEach(function(c,idx){c.innerHTML='<b>'+(idx+1)+'</b>'+MAP_NAMES[lang][idx];});
+  document.querySelectorAll('[data-walk]').forEach(function(el){
+    el.textContent=WALK_TIMES[+el.getAttribute('data-walk')]+lb.walk;
+  });
+  document.querySelectorAll('[data-maplabel]').forEach(function(el){
+    el.textContent=lb[el.getAttribute('data-maplabel')];
+  });
+  renderMapDetail();
+}
+pins.forEach(function(p,idx){p.addEventListener('click',function(){selectTrack(idx);});});
+document.getElementById('dPrev').addEventListener('click',function(){if(selectedTrack>0)selectTrack(selectedTrack-1);});
+document.getElementById('dNext').addEventListener('click',function(){if(selectedTrack<7)selectTrack(selectedTrack+1);});
+document.getElementById('dOpen').addEventListener('click',function(){
+  var d=document.querySelectorAll('.track')[selectedTrack];
+  d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
 var toast=document.getElementById('toast'), toastTimer=null;
 function showToast(msg){
   toast.textContent=msg; toast.classList.add('show');
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show')},3400);
 }
 var currentLang='ko';
+renderMapText('ko'); selectTrack(0);
 var SAMPLE_MSG={ko:'무료 샘플 트랙을 녹음 중입니다. 곧 왕의 목소리로 들려드리겠습니다.',en:'The free sample is being recorded. The king\'s voice is coming soon.',ja:'無料サンプルを録音中です。王の声でまもなくお届けします。',zh:'免费试听正在录制中，国王之声即将到来。'};
 var BUY_MSG={ko:'구매 준비 중입니다. 전체본 9,900원 예정으로 곧 열어 드리겠습니다.',en:'Purchase is coming soon — full tour planned at 9,900 KRW.',ja:'購入準備中です。全編9,900ウォン予定でまもなく開始します。',zh:'购买准备中，完整版计划9,900韩元，即将开放。'};
 document.getElementById('sampleBtn').addEventListener('click',function(){showToast(SAMPLE_MSG[currentLang]);});
@@ -338,6 +589,7 @@ var I18N={
   sample:"무료 샘플 준비 중",seeCourse:"코스 살펴보기",meta1:"8개 트랙 · 총 40분 내외",meta2:"한국어 · English · 日本語 · 中文",meta3:"QR 현장 재생 준비 중",
   courseKicker:"왕과 함께 걷는 길",courseTitle:"신풍루에서 우화관까지, 여덟 번의 만남",
   courseDesc:"장소 앞에 서서 트랙을 재생하세요. 각 트랙은 약 5분 분량으로, 역사 해설과 드라마 일화, 상소 미션이 차례로 풍성하게 담깁니다. 제목을 누르면 미리보기가 열립니다.",
+  mapKicker:"코스 지도",mapTitle:"지도에서 눌러 보고, 동선대로 걸으세요",mapDesc:"1번 신풍루에서 출발해 번호 순서대로 이동하면 행궁을 한 바퀴 도는 추천 동선이 완성됩니다. 지도 위 번호를 누르면 그 장소의 이야기가 열립니다.",mapNote:"도식 지도입니다. 점선은 추천 동선, 구간 표시는 도보 시간이며 실제 배치를 단순화했습니다.",dHistLabel:"역사 해설",dDramaLabel:"드라마 속 그 장면",dMissionLabel:"상소 미션",dPrev:"← 이전",dNext:"다음 →",dOpen:"이 트랙 자세히 보기",
   howKicker:"이용 방법",howTitle:"앱 설치 없이, QR 하나로",howDesc:"현장에서 헤매지 않도록 세 단계로 끝납니다.",
   s1t:"QR 스캔",s1d:"행궁 입구와 안내물에 붙은 QR을 휴대폰 카메라로 비추면 이 페이지가 열립니다.",
   s2t:"언어 선택",s2d:"한국어·English·日本語·中文 중 편한 언어를 고르세요. 외국어판은 현지화로 다시 쓴 대본으로 제작됩니다.",
@@ -351,6 +603,7 @@ var I18N={
   sample:"Free sample coming soon",seeCourse:"See the course",meta1:"8 tracks · about 40 minutes",meta2:"한국어 · English · 日本語 · 中文",meta3:"QR on-site play coming soon",
   courseKicker:"Walk with the King",courseTitle:"Eight encounters, from Sinpungnu to Uhwagwan",
   courseDesc:"Stand before each place and press play. Every track runs about five minutes, with a full history talk, a drama story, and a petition mission. Tap a title to preview.",
+  mapKicker:"Course map",mapTitle:"Tap the map, walk the route",mapDesc:"Start at 1 Sinpungnu and follow the numbers for a full loop of the palace. Tap a number on the map to open that place's story.",mapNote:"Schematic map. The dashed line is the recommended route; labels show walking time between stops.",dHistLabel:"History",dDramaLabel:"The drama scene",dMissionLabel:"Petition mission",dPrev:"← Prev",dNext:"Next →",dOpen:"See this track in detail",
   howKicker:"How it works",howTitle:"No app install — just one QR",howDesc:"Three steps, so you never get lost on site.",
   s1t:"Scan the QR",s1d:"Point your phone camera at the QR at the palace entrance to open this page.",
   s2t:"Choose your language",s2d:"한국어 · English · 日本語 · 中文. Each version is localized, not just translated.",
@@ -364,6 +617,7 @@ var I18N={
   sample:"無料サンプル準備中",seeCourse:"コースを見る",meta1:"8トラック・約40分",meta2:"한국어 · English · 日本語 · 中文",meta3:"QR現地再生 準備中",
   courseKicker:"王と歩く道",courseTitle:"新豊楼から于華館まで、八つの出会い",
   courseDesc:"場所の前に立って再生してください。各トラックは約5分で、歴史解説とドラマの逸話、上疏ミッションがたっぷり入っています。タイトルを押すとプレビューが開きます。",
+  mapKicker:"コース地図",mapTitle:"地図で押して、動線通りに歩きましょう",mapDesc:"1番・新豊楼から番号順に進むと行宮を一周するおすすめ動線になります。地図の番号を押すとその場所の物語が開きます。",mapNote:"模式図です。点線はおすすめ動線、区間表示は徒歩時間で、実際の配置を簡略化しています。",dHistLabel:"歴史解説",dDramaLabel:"ドラマのあの場面",dMissionLabel:"上疏ミッション",dPrev:"← 前へ",dNext:"次へ →",dOpen:"このトラックを詳しく見る",
   howKicker:"ご利用方法",howTitle:"アプリ不要、QRひとつで",howDesc:"現地で迷わないよう、三つのステップで終わります。",
   s1t:"QRをスキャン",s1d:"行宮入口のQRにスマホのカメラを向けるとこのページが開きます。",
   s2t:"言語を選ぶ",s2d:"한국어・English・日本語・中文からお選びください。各言語版は現地化して制作されます。",
@@ -377,6 +631,7 @@ var I18N={
   sample:"免费试听准备中",seeCourse:"查看路线",meta1:"8条音轨 · 约40分钟",meta2:"한국어 · English · 日本語 · 中文",meta3:"扫码现场播放准备中",
   courseKicker:"与王同行之路",courseTitle:"从新丰楼到于华馆，八次相遇",
   courseDesc:"站在每个地点前按下播放。每条音轨约5分钟，包含丰富的历史解说、电视剧故事和上疏任务。点击标题可预览。",
+  mapKicker:"路线地图",mapTitle:"点击地图，按动线行走",mapDesc:"从1号新丰楼出发按编号前行，即可绕行宫一周。点击地图上的编号，打开该地点的故事。",mapNote:"示意地图。虚线为推荐动线，区间标注为步行时间，实际布局已简化。",dHistLabel:"历史解说",dDramaLabel:"电视剧中的那一幕",dMissionLabel:"上疏任务",dPrev:"← 上一站",dNext:"下一站 →",dOpen:"查看本音轨详情",
   howKicker:"使用方法",howTitle:"无需安装应用，一个二维码搞定",howDesc:"三个步骤，现场不迷路。",
   s1t:"扫描二维码",s1d:"用手机相机扫描行宫入口的二维码，即可打开本页。",
   s2t:"选择语言",s2d:"한국어 · English · 日本語 · 中文任选。各语言版本均为本地化改写制作。",
@@ -397,6 +652,7 @@ document.querySelectorAll('.langs button').forEach(function(btn){
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       var k=el.getAttribute('data-i18n'); if(dict[k])el.textContent=dict[k];
     });
+    renderMapText(lang);
     if(LANG_MSG[lang])showToast(LANG_MSG[lang]);
   });
 });
