@@ -122,8 +122,8 @@ section{padding:56px 0 8px}
 /* 코스 지도 */
 .map-layout{display:grid;gap:16px;margin-top:28px;align-items:start}
 @media(min-width:920px){.map-layout{grid-template-columns:1.45fr .85fr}}
-.map-card{background:linear-gradient(160deg,#f7efD8,#efe2c0);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(20,33,61,.10)}
-.map-stage{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden}
+.map-card{background:linear-gradient(160deg,#eef3d2,#e7dcb8);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 14px 34px rgba(20,33,61,.10)}
+.map-stage{position:relative;aspect-ratio:1000/860;border-radius:16px;overflow:hidden;background:#dfe9bd}
 .map-stage>svg{position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;z-index:3;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #fffdf7;background:var(--navy);color:var(--gold2);font-family:"Noto Serif KR",serif;font-weight:900;font-size:1.12rem;cursor:pointer;box-shadow:0 5px 14px rgba(13,23,48,.4);display:grid;place-items:center;padding:0;transition:transform .18s,background .18s}
 .pin:hover{transform:translate(-50%,-50%) scale(1.1)}
@@ -131,8 +131,10 @@ section{padding:56px 0 8px}
 .pin .pin-label{position:absolute;top:50px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,253,247,.94);color:#1c1a16;border:1px solid #e0cf9f;border-radius:999px;padding:2px 9px;font-family:"Noto Sans KR",sans-serif;font-size:.8rem;font-weight:900;line-height:1.35;pointer-events:none}
 .pin.label-up .pin-label{top:auto;bottom:50px}
 .pin.label-left .pin-label{left:auto;right:-4px;transform:none}
+.pin.label-leftside .pin-label{left:auto;right:50px;top:50%;transform:translateY(-50%)}
+.pin.label-rightside .pin-label{left:50px;top:50%;transform:translateY(-50%)}
 .pin.active .pin-label{background:var(--red);color:#fff;border-color:var(--red)}
-@media(max-width:560px){.map-stage{aspect-ratio:10/11}.pin{width:42px;height:42px;font-size:1rem}.pin .pin-label{top:46px;font-size:.72rem;padding:1px 7px}.pin.label-up .pin-label{top:auto;bottom:46px}html[lang="en"] .pin .pin-label{display:none}}
+@media(max-width:560px){.pin{width:37px;height:37px;font-size:.95rem;border-width:2.5px}.pin .pin-label{top:41px;font-size:.7rem;padding:1px 6px}.pin.label-up .pin-label{top:auto;bottom:41px}.pin.label-leftside .pin-label{right:41px;top:50%}.pin.label-rightside .pin-label{left:41px;top:50%}html[lang="en"] .pin .pin-label{display:none}}
 .map-note{margin:10px 4px 2px;font-size:.86rem;color:#6b6252;font-weight:700}
 .map-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .map-chips button{min-height:42px;padding:8px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:.9rem;cursor:pointer}
@@ -326,107 +328,234 @@ footer a{color:var(--gold2);font-weight:700}
       <div>
         <div class="map-card">
           <div class="map-stage" id="mapStage">
-            <svg viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
-              <rect width="800" height="600" fill="#f3ead2"/>
-              <!-- 팔달산 (서쪽) -->
-              <path d="M0,0 H86 C62,90 44,170 50,260 C54,350 38,440 60,600 H0 Z" fill="#b7cda6"/>
-              <path d="M0,60 C36,110 28,200 36,290 C42,380 26,470 42,600 H0 Z" fill="#93b184" opacity=".65"/>
-              <text x="24" y="330" font-size="20" font-weight="900" fill="#3f5c36" text-anchor="middle" transform="rotate(-90 24 330)" data-maplabel="hill">팔달산</text>
-              <!-- 행궁 담장 -->
-              <rect x="92" y="62" width="476" height="476" rx="20" fill="#efe3c2" stroke="#bfa76f" stroke-width="5"/>
-              <rect x="106" y="76" width="448" height="448" rx="14" fill="none" stroke="#d8c491" stroke-width="2"/>
-              <!-- 행궁광장 -->
-              <rect x="584" y="104" width="200" height="336" rx="16" fill="#ecdfba" stroke="#d8c491" stroke-width="2"/>
-              <text x="684" y="428" font-size="19" font-weight="900" fill="#6b6252" text-anchor="middle" data-maplabel="plaza">행궁광장</text>
-              <!-- 어도 -->
-              <rect x="560" y="296" width="216" height="32" fill="#d9c9a3"/>
-              <line x1="560" y1="312" x2="776" y2="312" stroke="#bfa76f" stroke-width="3" stroke-dasharray="16 8"/>
-              <!-- 화령전 별도 전각 (행궁 동쪽) -->
-              <rect x="632" y="438" width="152" height="118" rx="14" fill="#efe3c2" stroke="#bfa76f" stroke-width="4"/>
-              <!-- 마당 -->
-              <rect x="396" y="196" width="140" height="232" rx="10" fill="#e9dab2"/>
-              <rect x="150" y="176" width="180" height="224" rx="10" fill="#e9dab2"/>
-              <rect x="126" y="404" width="280" height="112" rx="10" fill="#ecdfba"/>
-              <rect x="150" y="84" width="390" height="72" rx="10" fill="#ecdfba"/>
-              <!-- 부속 건물 (무표기) -->
-              <g fill="#e2d2a8" stroke="#bfa76f" stroke-width="2">
-                <rect x="492" y="150" width="52" height="32" rx="4"/><rect x="492" y="440" width="52" height="32" rx="4"/>
-                <rect x="396" y="440" width="60" height="32" rx="4"/><rect x="114" y="196" width="36" height="66" rx="4"/>
-                <rect x="336" y="92" width="52" height="28" rx="4"/><rect x="492" y="246" width="42" height="28" rx="4"/>
-                <rect x="492" y="356" width="42" height="28" rx="4"/><rect x="120" y="440" width="48" height="30" rx="4"/>
+<svg viewBox="0 0 1000 860" preserveAspectRatio="none" role="img" aria-label="화성행궁 코스 일러스트 지도">
+              <defs>
+                <pattern id="tiles" width="9" height="9" patternUnits="userSpaceOnUse">
+                  <path d="M1,0 V9 M5.5,0 V9" stroke="rgba(255,255,255,.16)" stroke-width="1.6"/>
+                </pattern>
+                <g id="tree">
+                  <rect x="-3" y="-2" width="6" height="20" rx="2" fill="#7a4a2b"/>
+                  <circle cx="0" cy="-20" r="18" fill="currentColor"/>
+                  <circle cx="-15" cy="-9" r="12" fill="currentColor" opacity=".85"/>
+                  <circle cx="15" cy="-9" r="12" fill="currentColor" opacity=".9"/>
+                </g>
+                <g id="pine">
+                  <rect x="-3" y="6" width="6" height="14" rx="2" fill="#7a4a2b"/>
+                  <path d="M0,-42 L17,-8 H-17 Z" fill="currentColor"/>
+                  <path d="M0,-26 L20,10 H-20 Z" fill="currentColor" opacity=".88"/>
+                </g>
+                <g id="willow">
+                  <path d="M-4,26 C-2,8 2,8 4,26 L2,34 H-2 Z" fill="#7a4a2b"/>
+                  <path d="M0,-34 C-30,-30 -38,-2 -30,30 C-24,4 -18,-8 -12,-14 C-14,6 -12,22 -6,34 C-2,10 2,10 6,34 C12,20 14,4 12,-14 C19,-6 25,6 30,30 C38,-4 30,-30 0,-34Z" fill="currentColor"/>
+                </g>
+                <g id="hall">
+                  <rect x="-52" y="34" width="104" height="8" rx="3" fill="#b9ac93"/>
+                  <rect x="-44" y="4" width="88" height="31" fill="#eec9a3" stroke="#9c6b4f" stroke-width="2"/>
+                  <g fill="#fff7e8" stroke="#b98a63" stroke-width="1.4">
+                    <rect x="-36" y="10" width="14" height="22"/><rect x="-15" y="10" width="14" height="22"/>
+                    <rect x="6" y="10" width="14" height="22"/><rect x="26" y="10" width="12" height="22"/>
+                  </g>
+                  <g stroke="#8f4a32" stroke-width="4"><path d="M-44,4 V35 M-22,4 V35 M0,4 V35 M22,4 V35 M44,4 V35"/></g>
+                  <polygon points="-64,-16 -46,6 46,6 64,-16 45,-31 -45,-31" fill="#3a4a4f"/>
+                  <polygon points="-64,-16 -46,6 46,6 64,-16 45,-31 -45,-31" fill="url(#tiles)"/>
+                  <rect x="-46" y="-35" width="92" height="7" rx="3" fill="#2c3a3f"/>
+                  <path d="M-64,-16 L-72,-24 M64,-16 L72,-24" stroke="#2c3a3f" stroke-width="5" stroke-linecap="round"/>
+                </g>
+                <g id="gatehall">
+                  <use href="#hall"/>
+                  <g transform="translate(0,-52) scale(.62)"><use href="#hall"/></g>
+                </g>
+              </defs>
+
+              <!-- 바탕: 언덕과 녹지 -->
+              <rect width="1000" height="860" fill="#dfe9bd"/>
+              <path d="M0,0 H1000 V150 C860,105 720,128 600,92 C430,42 250,58 120,112 C60,136 24,150 0,142 Z" fill="#aecf8a"/>
+              <path d="M0,120 C70,180 58,330 74,470 C84,600 52,740 96,860 H0 Z" fill="#bcd69a"/>
+              <path d="M1000,120 C940,240 968,420 930,580 C905,700 940,790 1000,820 Z" fill="#bcd69a"/>
+              <ellipse cx="300" cy="82" rx="150" ry="34" fill="#9cc47c" opacity=".7"/>
+              <ellipse cx="760" cy="70" rx="140" ry="30" fill="#9cc47c" opacity=".6"/>
+              <!-- 북쪽 언덕 성곽길과 정자 -->
+              <path d="M48,158 C210,66 420,40 640,56 C770,66 870,98 952,78" fill="none" stroke="#f6efdc" stroke-width="13" stroke-linecap="round"/>
+              <path d="M48,158 C210,66 420,40 640,56 C770,66 870,98 952,78" fill="none" stroke="#5a6b5f" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+              <g transform="translate(472,86) scale(.58)"><use href="#hall"/></g>
+              <g transform="translate(618,104) scale(.42)"><use href="#hall"/></g>
+              <text x="176" y="98" font-size="25" font-weight="900" fill="#47663c" transform="rotate(-8 176 98)" data-maplabel="hill">팔달산</text>
+              <g stroke="#5a6b5f" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M196,128 q7,-8 14,0 q7,-8 14,0"/><path d="M238,106 q6,-7 12,0 q6,-7 12,0"/>
               </g>
-              <!-- 나무 -->
-              <g fill="#7fa36e" opacity=".8">
-                <circle cx="132" cy="118" r="14"/><circle cx="612" cy="140" r="13"/><circle cx="752" cy="386" r="14"/>
-                <circle cx="356" cy="500" r="12"/><circle cx="124" cy="330" r="12"/><circle cx="372" cy="168" r="11"/>
-                <circle cx="612" cy="386" r="12"/>
+
+              <!-- 행궁 마당 -->
+              <polygon points="128,196 640,150 742,238 760,540 700,742 560,800 210,792 96,640 82,360" fill="#f4e4c0"/>
+              <polygon points="560,560 910,520 945,700 880,820 600,828 520,700" fill="#f1deb4"/>
+              <text x="832" y="682" font-size="23" font-weight="900" fill="#8a7648" text-anchor="middle" data-maplabel="plaza">행궁광장</text>
+
+              <!-- 어도와 길 -->
+              <path d="M668,700 C570,736 462,758 378,768" fill="none" stroke="#e3d0a2" stroke-width="30" stroke-linecap="round"/>
+              <path d="M668,700 C570,736 462,758 378,768" fill="none" stroke="#cbb37e" stroke-width="3" stroke-dasharray="18 12"/>
+              <path d="M656,452 C730,430 800,360 848,300" fill="none" stroke="#efe0ba" stroke-width="20" stroke-linecap="round"/>
+              <path d="M120,300 C90,430 96,560 150,700" fill="none" stroke="#efe0ba" stroke-width="15" stroke-linecap="round" opacity=".8"/>
+
+              <!-- 전각군 담장(행랑) -->
+              <g fill="#f7ead0" stroke-linejoin="round">
+                <polygon points="175,205 585,168 618,330 250,368 168,292" stroke="#3f5054" stroke-width="15"/>
+                <polygon points="150,378 470,345 492,525 185,560 140,470" stroke="#3f5054" stroke-width="15"/>
+                <polygon points="185,552 525,522 548,705 225,728 175,640" stroke="#3f5054" stroke-width="15"/>
+                <polygon points="505,238 705,218 728,520 535,545 500,390" stroke="#3f5054" stroke-width="15"/>
+                <polygon points="762,198 945,172 962,398 788,425 752,300" stroke="#3f5054" stroke-width="15"/>
+                <polygon points="62,428 168,415 178,520 72,532" stroke="#3f5054" stroke-width="13"/>
               </g>
-              <!-- 건물 -->
-              <g stroke="#8a6d3b" stroke-width="2.5">
-                <g><rect x="676" y="132" width="88" height="64" rx="5" fill="#fff8e6"/><rect x="666" y="120" width="108" height="22" rx="7" fill="#a31621"/><circle cx="720" cy="170" r="13" fill="#c9a227"/></g>
-                <g><rect x="502" y="282" width="84" height="60" rx="5" fill="#fff8e6"/><rect x="494" y="274" width="100" height="20" rx="6" fill="#a31621"/></g>
-                <g><rect x="432" y="288" width="64" height="48" rx="5" fill="#fff8e6"/><rect x="426" y="281" width="76" height="16" rx="5" fill="#7e1019"/></g>
-                <g><rect x="352" y="288" width="64" height="48" rx="5" fill="#fff8e6"/><rect x="346" y="281" width="76" height="16" rx="5" fill="#7e1019"/></g>
-                <g><rect x="196" y="252" width="120" height="72" rx="5" fill="#fff8e6"/><rect x="186" y="242" width="140" height="24" rx="7" fill="#a31621"/></g>
-                <g><rect x="130" y="342" width="92" height="60" rx="5" fill="#fff8e6"/><rect x="122" y="334" width="108" height="20" rx="6" fill="#1f6f5b"/></g>
-                <g><rect x="206" y="452" width="100" height="56" rx="5" fill="#fff8e6"/><rect x="198" y="444" width="116" height="20" rx="6" fill="#1f6f5b"/></g>
-                <g><rect x="190" y="92" width="132" height="56" rx="5" fill="#fff8e6"/><rect x="180" y="83" width="152" height="22" rx="7" fill="#14213d"/></g>
-                <g><rect x="398" y="70" width="100" height="52" rx="5" fill="#fff8e6"/><rect x="390" y="61" width="116" height="20" rx="6" fill="#14213d"/></g>
-                <g><rect x="672" y="462" width="96" height="56" rx="5" fill="#fff8e6"/><rect x="662" y="452" width="116" height="20" rx="6" fill="#14213d"/></g>
+              <g fill="none" stroke="#c97e5d" stroke-width="4" stroke-linejoin="round" opacity=".85">
+                <polygon points="175,205 585,168 618,330 250,368 168,292"/>
+                <polygon points="150,378 470,345 492,525 185,560 140,470"/>
+                <polygon points="185,552 525,522 548,705 225,728 175,640"/>
+                <polygon points="505,238 705,218 728,520 535,545 500,390"/>
+                <polygon points="762,198 945,172 962,398 788,425 752,300"/>
+                <polygon points="62,428 168,415 178,520 72,532"/>
               </g>
+              <!-- 안뜰 구획 -->
+              <g fill="none" stroke="#8a9a92" stroke-width="7" stroke-linejoin="round" opacity=".75">
+                <path d="M250,368 L300,240 L470,222 L492,345"/>
+                <path d="M185,560 L250,452 L420,438 L492,525"/>
+                <path d="M535,545 L575,390 L700,372 L728,520"/>
+                <path d="M788,425 L815,300 L930,282 L962,398"/>
+              </g>
+
+              <!-- 서쪽 연못 -->
+              <g>
+                <polygon points="58,566 158,552 176,606 150,648 66,642 44,604" fill="#9fd0e8" stroke="#fff7e8" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M66,596 C96,584 128,588 156,600 M78,622 C104,612 130,614 148,624" fill="none" stroke="#dff2fb" stroke-width="5" stroke-linecap="round"/>
+                <g stroke="#5d8f4e" stroke-width="4" stroke-linecap="round"><path d="M150,560 v-22 M162,566 v-18 M56,574 v-18"/></g>
+              </g>
+
+              <!-- 부속 전각들 -->
+              <g>
+                <g transform="translate(292,196) scale(.72)"><use href="#hall"/></g>
+                <g transform="translate(452,188) scale(.66)"><use href="#hall"/></g>
+                <g transform="translate(196,318) scale(.62) rotate(-4)"><use href="#hall"/></g>
+                <g transform="translate(452,300) scale(.7)"><use href="#hall"/></g>
+                <g transform="translate(205,478) scale(.68)"><use href="#hall"/></g>
+                <g transform="translate(428,472) scale(.64)"><use href="#hall"/></g>
+                <g transform="translate(258,652) scale(.78)"><use href="#hall"/></g>
+                <g transform="translate(462,632) scale(.66)"><use href="#hall"/></g>
+                <g transform="translate(118,472) scale(.56)"><use href="#hall"/></g>
+                <g transform="translate(612,318) scale(.6) rotate(84)"><use href="#hall"/></g>
+                <g transform="translate(808,338) scale(.6) rotate(-6)"><use href="#hall"/></g>
+                <g transform="translate(918,330) scale(.54) rotate(80)"><use href="#hall"/></g>
+              </g>
+
+              <!-- 코스 전각 -->
+              <g transform="translate(205,256) scale(.92)"><use href="#hall"/></g>
+              <g transform="translate(400,236) scale(.95)"><use href="#hall"/></g>
+              <g transform="translate(552,290) scale(.98)"><use href="#hall"/></g>
+              <g transform="translate(278,352) scale(1.42)"><use href="#hall"/></g>
+              <g transform="translate(318,446) scale(.8)"><use href="#gatehall"/></g>
+              <g transform="translate(335,540) scale(.8)"><use href="#gatehall"/></g>
+              <g transform="translate(360,646) scale(1.12)"><use href="#gatehall"/></g>
+              <g transform="translate(648,438) scale(1.28) rotate(82)"><use href="#hall"/></g>
+              <g transform="translate(852,302) scale(1.3)"><use href="#hall"/></g>
+
+              <!-- 여민각 종각 -->
+              <g transform="translate(660,732)">
+                <rect x="-46" y="30" width="92" height="9" rx="3" fill="#b9ac93"/>
+                <g stroke="#8f4a32" stroke-width="8"><path d="M-36,-6 V32 M36,-6 V32 M-36,-6 H36"/></g>
+                <path d="M-14,26 v-16 a14,14 0 0 1 28,0 v16 l5,8 h-38 Z" fill="#c9a227" stroke="#8a6d1d" stroke-width="3"/>
+                <polygon points="-58,-18 -40,2 40,2 58,-18 40,-34 -40,-34" fill="#3a4a4f"/>
+                <polygon points="-58,-18 -40,2 40,2 58,-18 40,-34 -40,-34" fill="url(#tiles)"/>
+                <rect x="-42" y="-39" width="84" height="7" rx="3" fill="#2c3a3f"/>
+              </g>
+
+              <!-- 남쪽 개천 -->
+              <path d="M52,806 C220,782 430,796 640,822 L640,860 L52,860 Z" fill="#a9c98b"/>
+              <path d="M64,812 C230,788 440,802 628,828 L628,852 C430,830 230,820 64,840 Z" fill="#8fc3dd"/>
+              <path d="M90,820 C240,800 420,810 600,834" fill="none" stroke="#dff2fb" stroke-width="5" stroke-linecap="round" stroke-dasharray="26 18"/>
               <!-- 홍살문 -->
-              <g fill="#a31621">
-                <rect x="592" y="272" width="10" height="66" rx="3"/><rect x="614" y="272" width="10" height="66" rx="3"/>
-                <rect x="584" y="262" width="48" height="11" rx="4"/>
-                <path d="M597,262 l4,-14 l4,14 Z"/><path d="M611,262 l4,-14 l4,14 Z"/>
+              <g transform="translate(375,768)">
+                <rect x="-34" y="34" width="68" height="10" rx="3" fill="#d8c9a8"/>
+                <g fill="#a31621">
+                  <rect x="-30" y="-34" width="11" height="72" rx="3"/><rect x="19" y="-34" width="11" height="72" rx="3"/>
+                  <rect x="-44" y="-46" width="88" height="13" rx="5"/>
+                  <path d="M-28,-46 l5,-18 l5,18 Z M-6,-46 l5,-20 l5,20 Z M16,-46 l5,-18 l5,18 Z"/>
+                </g>
+                <circle cx="0" cy="-40" r="6" fill="#c9a227"/>
               </g>
+
+              <!-- 나무들 -->
+              <g>
+                <use href="#tree" color="#5d8f4e" transform="translate(92,120) scale(1.5)"/>
+                <use href="#tree" color="#e79ac0" transform="translate(150,252) scale(1.1)"/>
+                <use href="#tree" color="#3f7a44" transform="translate(196,238) scale(1.25)"/>
+                <use href="#tree" color="#6fa85c" transform="translate(352,112)"/>
+                <use href="#tree" color="#3f7a44" transform="translate(700,118) scale(1.35)"/>
+                <use href="#tree" color="#e79ac0" transform="translate(736,140)"/>
+                <use href="#pine" color="#2f6b4f" transform="translate(782,150) scale(1.15)"/>
+                <use href="#pine" color="#2f6b4f" transform="translate(822,138)"/>
+                <use href="#tree" color="#5d8f4e" transform="translate(96,356)"/>
+                <use href="#tree" color="#87b06a" transform="translate(128,690) scale(1.15)"/>
+                <use href="#tree" color="#e79ac0" transform="translate(96,716)"/>
+                <use href="#tree" color="#3f7a44" transform="translate(736,486) scale(1.2)"/>
+                <use href="#tree" color="#5d8f4e" transform="translate(790,470)"/>
+                <use href="#tree" color="#3f7a44" transform="translate(898,472) scale(1.3)"/>
+                <use href="#tree" color="#6fa85c" transform="translate(742,560)"/>
+                <use href="#willow" color="#6fa85c" transform="translate(762,772) scale(1.5)"/>
+                <use href="#willow" color="#87b06a" transform="translate(824,752) scale(1.3)"/>
+                <use href="#tree" color="#e79ac0" transform="translate(884,786) scale(1.1)"/>
+                <use href="#tree" color="#3f7a44" transform="translate(922,772) scale(1.25)"/>
+                <use href="#tree" color="#5d8f4e" transform="translate(150,822)"/>
+                <use href="#tree" color="#6fa85c" transform="translate(238,838) scale(.9)"/>
+                <use href="#tree" color="#5d8f4e" transform="translate(540,838) scale(.9)"/>
+                <use href="#tree" color="#87b06a" transform="translate(486,392) scale(.8)"/>
+                <use href="#tree" color="#5d8f4e" transform="translate(580,478) scale(.85)"/>
+              </g>
+
               <!-- 추천 동선 -->
-              <path d="M720,168 L720,312 L608,312 L544,312 L464,312 L384,312 L256,288 L176,372 L256,480 L124,480 L124,120 L256,120 L448,96 L620,72 L764,72 L764,492 L720,492"
-                    fill="none" stroke="#a31621" stroke-width="5" stroke-dasharray="13 10" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
-              <g fill="none" stroke="#a31621" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(720 244) rotate(90)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(576 312) rotate(180)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(504 312) rotate(180)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(424 312) rotate(180)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(320 300) rotate(191)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(216 330) rotate(134)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(216 426) rotate(54)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(124 300) rotate(-90)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(352 108) rotate(-7)"/>
-                <path d="M-9,-8 L3,0 L-9,8" transform="translate(764 300) rotate(90)"/>
+              <path d="M660,695 C570,732 462,756 375,768 L360,638 L335,532 L318,438 L278,342 L205,248 L400,228 L552,282 L648,428 C722,402 796,348 852,292"
+                    fill="none" stroke="#fffdf7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+              <path d="M660,695 C570,732 462,756 375,768 L360,638 L335,532 L318,438 L278,342 L205,248 L400,228 L552,282 L648,428 C722,402 796,348 852,292"
+                    fill="none" stroke="#a31621" stroke-width="5.5" stroke-dasharray="13 10" stroke-linecap="round" stroke-linejoin="round"/>
+              <g fill="#a31621">
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(520,742) rotate(168)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(368,703) rotate(-96)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(348,585) rotate(-102)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(326,485) rotate(-100)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(298,390) rotate(-112)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(242,295) rotate(-128)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(302,238) rotate(-6)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(476,255) rotate(20)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(600,355) rotate(57)"/>
+                <polygon points="11,0 -8,-8 -3,0 -8,8" transform="translate(755,355) rotate(-38)"/>
               </g>
               <!-- 구간 도보 시간 -->
               <g font-size="18" font-weight="900" fill="#7e1019" text-anchor="middle">
-                <g><rect x="626" y="224" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="660" y="247" data-walk="0">2분</text></g>
-                <g><rect x="542" y="222" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="576" y="245" data-walk="1">1분</text></g>
-                <g><rect x="470" y="246" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="504" y="269" data-walk="2">1분</text></g>
-                <g><rect x="390" y="246" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="424" y="269" data-walk="3">1분</text></g>
-                <g><rect x="286" y="226" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="320" y="249" data-walk="4">1분</text></g>
-                <g><rect x="112" y="272" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="146" y="295" data-walk="5">1분</text></g>
-                <g><rect x="264" y="384" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="298" y="407" data-walk="6">2분</text></g>
-                <g><rect x="90" y="284" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="124" y="307" data-walk="7">3분</text></g>
-                <g><rect x="318" y="126" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="352" y="149" data-walk="8">2분</text></g>
-                <g><rect x="682" y="352" width="68" height="32" rx="16" fill="#fffdf7" opacity=".94" stroke="#e0cf9f"/><text x="716" y="375" data-walk="9">6분</text></g>
+                <g><rect x="489" y="697" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="520" y="719" data-walk="0">2분</text></g>
+                <g><rect x="284" y="688" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="315" y="710" data-walk="1">1분</text></g>
+                <g><rect x="367" y="570" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="398" y="592" data-walk="2">1분</text></g>
+                <g><rect x="241" y="470" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="272" y="492" data-walk="3">1분</text></g>
+                <g><rect x="321" y="375" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="352" y="397" data-walk="4">1분</text></g>
+                <g><rect x="247" y="277" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="278" y="299" data-walk="5">1분</text></g>
+                <g><rect x="271" y="185" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="302" y="207" data-walk="6">2분</text></g>
+                <g><rect x="445" y="207" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="476" y="229" data-walk="7">3분</text></g>
+                <g><rect x="624" y="325" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="655" y="347" data-walk="8">2분</text></g>
+                <g><rect x="711" y="303" width="62" height="31" rx="15" fill="#fffdf7" opacity=".95" stroke="#e0cf9f"/><text x="742" y="325" data-walk="9">6분</text></g>
               </g>
               <!-- 방위 -->
-              <g transform="translate(40 44)">
-                <circle r="24" fill="#fffdf7" opacity=".92" stroke="#d8c491" stroke-width="2"/>
-                <path d="M0,-15 L6,4 L0,-1 L-6,4 Z" fill="#a31621"/>
-                <text y="19" font-size="15" font-weight="900" fill="#14213d" text-anchor="middle">N</text>
+              <g transform="translate(948,52)">
+                <circle r="25" fill="#fffdf7" opacity=".94" stroke="#d8c491" stroke-width="2"/>
+                <path d="M0,-16 L6,4 L0,-1 L-6,4 Z" fill="#a31621"/>
+                <text y="20" font-size="15" font-weight="900" fill="#14213d" text-anchor="middle">N</text>
               </g>
             </svg>
             <!-- 번호 핀 (JS가 이름 라벨을 채움) -->
-            <button type="button" class="pin label-up label-left" data-pin="0" style="left:90%;top:28%" aria-label="1 여민각·어도">1<span class="pin-label">여민각·어도</span></button>
-            <button type="button" class="pin label-up" data-pin="1" style="left:76%;top:52%" aria-label="2 홍살문">2<span class="pin-label">홍살문</span></button>
-            <button type="button" class="pin" data-pin="2" style="left:68%;top:52%" aria-label="3 신풍루">3<span class="pin-label">신풍루</span></button>
-            <button type="button" class="pin label-up" data-pin="3" style="left:58%;top:52%" aria-label="4 좌익문">4<span class="pin-label">좌익문</span></button>
-            <button type="button" class="pin" data-pin="4" style="left:48%;top:52%" aria-label="5 중양문">5<span class="pin-label">중양문</span></button>
-            <button type="button" class="pin label-up" data-pin="5" style="left:32%;top:48%" aria-label="6 봉수당">6<span class="pin-label">봉수당</span></button>
-            <button type="button" class="pin" data-pin="6" style="left:22%;top:62%" aria-label="7 장락당">7<span class="pin-label">장락당</span></button>
-            <button type="button" class="pin" data-pin="7" style="left:32%;top:80%" aria-label="8 복내당">8<span class="pin-label">복내당</span></button>
-            <button type="button" class="pin label-up" data-pin="8" style="left:32%;top:20%" aria-label="9 낙남헌">9<span class="pin-label">낙남헌</span></button>
-            <button type="button" class="pin" data-pin="9" style="left:56%;top:16%" aria-label="10 우화관">10<span class="pin-label">우화관</span></button>
-            <button type="button" class="pin label-up" data-pin="10" style="left:90%;top:82%" aria-label="11 화령전">11<span class="pin-label">화령전</span></button>
+            <button type="button" class="pin label-up" data-pin="0" style="left:66%;top:80.8%" aria-label="1 여민각·어도">1<span class="pin-label">여민각·어도</span></button>
+            <button type="button" class="pin label-leftside" data-pin="1" style="left:37.5%;top:89.3%" aria-label="2 홍살문">2<span class="pin-label">홍살문</span></button>
+            <button type="button" class="pin label-rightside" data-pin="2" style="left:36%;top:74.2%" aria-label="3 신풍루">3<span class="pin-label">신풍루</span></button>
+            <button type="button" class="pin label-leftside" data-pin="3" style="left:33.5%;top:61.9%" aria-label="4 좌익문">4<span class="pin-label">좌익문</span></button>
+            <button type="button" class="pin label-rightside" data-pin="4" style="left:31.8%;top:50.9%" aria-label="5 중양문">5<span class="pin-label">중양문</span></button>
+            <button type="button" class="pin label-leftside" data-pin="5" style="left:27.8%;top:39.8%" aria-label="6 봉수당">6<span class="pin-label">봉수당</span></button>
+            <button type="button" class="pin label-up" data-pin="6" style="left:20.5%;top:28.8%" aria-label="7 장락당">7<span class="pin-label">장락당</span></button>
+            <button type="button" class="pin label-up" data-pin="7" style="left:40%;top:26.5%" aria-label="8 복내당">8<span class="pin-label">복내당</span></button>
+            <button type="button" class="pin label-up" data-pin="8" style="left:55.2%;top:32.8%" aria-label="9 낙남헌">9<span class="pin-label">낙남헌</span></button>
+            <button type="button" class="pin label-rightside" data-pin="9" style="left:64.8%;top:49.8%" aria-label="10 우화관">10<span class="pin-label">우화관</span></button>
+            <button type="button" class="pin label-up" data-pin="10" style="left:85.2%;top:34%" aria-label="11 화령전">11<span class="pin-label">화령전</span></button>
           </div>
           <p class="map-note" data-i18n="mapNote">도식 지도입니다. 점선은 추천 동선, 구간 표시는 도보 시간이며 실제 배치를 단순화했습니다. 화령전은 행궁 동쪽의 별도 전각입니다.</p>
         </div>
