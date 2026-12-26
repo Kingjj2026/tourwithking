@@ -275,6 +275,34 @@ body.arrival-open .toast{bottom:calc(112px + max(env(safe-area-inset-bottom,0px)
   .kakao-btn{width:100%;min-height:52px}
 }
 
+
+/* 입금 신청 폼 */
+.apply-box{margin-top:16px;background:rgba(255,253,247,.07);border:1px solid rgba(230,198,92,.55);border-radius:16px;padding:18px;min-width:0}
+.apply-box h5{margin:0 0 .3em;font-family:"Noto Serif KR",serif;font-size:1.12rem;color:#fff}
+.apply-box .apply-desc{margin:0 0 14px;color:#d9d2bd;font-size:.94rem;max-width:46em}
+.apply-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.apply-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.apply-field label{font-weight:800;font-size:.9rem;color:#efe3bd}
+.apply-field input{min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(230,198,92,.6);background:rgba(255,253,247,.08);color:#fff;font:inherit;font-weight:700;font-size:1rem;min-width:0;width:100%}
+.apply-field input::placeholder{color:#bdb294;font-weight:600}
+.apply-field input:focus{outline:3px solid rgba(230,198,92,.55);outline-offset:2px}
+.apply-field input[disabled]{opacity:.6}
+.apply-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.apply-btn{flex:1 1 220px;min-height:56px;padding:13px 22px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#231a02;font:inherit;font-weight:900;font-size:1.02rem;cursor:pointer}
+.apply-btn.secondary{flex:0 1 auto;background:transparent;color:var(--gold2)}
+.apply-btn[disabled]{opacity:.65;cursor:default}
+.apply-status{margin:14px 0 0;font-weight:800;font-size:.98rem;color:#efe3bd;display:none}
+.apply-status.show{display:block}
+.apply-status.ok{color:#8fe3c3}
+.apply-status.err{color:#ffb3ba}
+.apply-status .spin{display:inline-block;width:16px;height:16px;margin-right:9px;vertical-align:-3px;border-radius:50%;border:3px solid rgba(230,198,92,.35);border-top-color:var(--gold2);animation:accessSpin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.apply-status .spin{animation:none}}
+.apply-code{margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(31,111,91,.25);border:1px solid rgba(143,227,195,.6);border-radius:16px;padding:16px 18px;min-width:0}
+.apply-code[hidden]{display:none}
+.apply-code .code-label{font-size:.86rem;font-weight:800;color:#bfe9d6}
+.apply-code .code-value{font-family:"Noto Serif KR",serif;font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:900;color:#fff;letter-spacing:.06em;overflow-wrap:anywhere}
+@media(max-width:640px){.apply-form{grid-template-columns:minmax(0,1fr)}.apply-btn.secondary{flex:1 1 100%}.apply-box{padding:16px}}
+
 /* 발행인 */
 .publisher{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;min-width:0}
 .publisher>*{min-width:0}
@@ -712,14 +740,43 @@ footer a{color:var(--gold2);font-weight:700}
       <div>
         <div class="price-num">9,900<small data-i18n="priceUnit">원</small></div>
         <button class="btn btn-red" type="button" id="buyBtn" data-i18n="buy">접근 코드 입력하기</button>
-        <p class="note" data-i18n="priceNote">입금 후 카카오톡으로 연락 주시면 접근 코드를 바로 보내드립니다. 받은 코드를 아래에 입력하세요. 코드는 처음 입력한 날부터 60일간 유효합니다.</p>
+        <p class="note" data-i18n="priceNote">입금 후 아래 신청 폼에 입금자명과 휴대폰 번호를 남겨 주세요. 입금이 확인되어 승인되면 이 페이지에서 같은 정보로 코드를 확인하고 바로 이용할 수 있습니다. 코드는 처음 활성화한 날부터 60일간 유효합니다.</p>
       </div>
       <div class="pay-panel" id="payPanel">
         <h4 data-i18n="payTitle">입금 안내</h4>
-        <p class="pay-desc" data-i18n="payDesc">아래 계좌로 입금하신 뒤 카카오톡으로 연락 주시면 바로 접근 코드를 보내드립니다.</p>
+        <p class="pay-desc" data-i18n="payDesc">아래 계좌로 입금하신 뒤, 입금자명과 휴대폰 번호를 남겨 코드를 신청해 주세요.</p>
         <div class="bank-box">
           <span class="bank-text">신한은행 <span class="bank-num">110154-043904</span> 나광열</span>
           <button class="copy-btn" type="button" id="copyAccountBtn" data-i18n="copyAccount">계좌번호 복사</button>
+        </div>
+
+        <div class="apply-box" id="applyBox">
+          <h5 id="applyTitle">입금 신청</h5>
+          <p class="apply-desc" id="applyDesc">입금하신 뒤 입금자명과 휴대폰 번호를 남겨 주세요. 입금이 확인되어 승인되면, 이 페이지에서 같은 정보로 코드를 확인하고 바로 이용할 수 있습니다.</p>
+          <form id="applyForm" novalidate>
+            <div class="apply-form">
+              <div class="apply-field">
+                <label for="applyName" id="applyNameLabel">입금자명</label>
+                <input type="text" id="applyName" autocomplete="name" placeholder="입금하신 분 성함">
+              </div>
+              <div class="apply-field">
+                <label for="applyPhone" id="applyPhoneLabel">휴대폰 번호</label>
+                <input type="tel" id="applyPhone" autocomplete="tel" inputmode="tel" placeholder="010-0000-0000">
+              </div>
+            </div>
+            <div class="apply-actions">
+              <button type="submit" class="apply-btn" id="applyBtn">입금했어요, 코드 신청</button>
+              <button type="button" class="apply-btn secondary" id="applyCheckBtn">내 코드 확인</button>
+            </div>
+          </form>
+          <p class="apply-status" id="applyStatus" role="status" aria-live="polite"></p>
+          <div class="apply-code" id="applyCodeBox" hidden>
+            <div>
+              <div class="code-label" id="applyCodeLabel">내 접근 코드</div>
+              <div class="code-value" id="applyCodeValue"></div>
+            </div>
+            <button class="copy-btn" type="button" id="applyCopyBtn">코드 복사</button>
+          </div>
         </div>
         <div class="pay-actions">
           <button class="kakao-btn" type="button" id="kakaoBtn" aria-expanded="false" aria-controls="kakaoHint">
@@ -728,7 +785,7 @@ footer a{color:var(--gold2);font-weight:700}
           </button>
         </div>
         <div class="kakao-hint" id="kakaoHint" hidden>
-          <p data-i18n="kakaoHint">카카오톡에서 아이디 tokyolive로 친구 추가 후 문의해 주세요. 아래 아이디를 복사해 카카오톡 친구 추가 &gt; 아이디로 추가에서 검색하시면 됩니다. 입금하신 분 성함을 함께 알려 주시면 바로 코드를 보내드립니다.</p>
+          <p data-i18n="kakaoHint">카카오톡에서 아이디 tokyolive로 친구 추가 후 문의해 주세요. 아래 아이디를 복사해 카카오톡 친구 추가 &gt; 아이디로 추가에서 검색하시면 됩니다. 입금·코드 관련 궁금한 점이 있으면 문의해 주세요.</p>
           <div class="kakao-phone">
             <span class="phone-num">tokyolive</span>
             <button class="copy-btn" type="button" id="copyKakaoBtn" data-i18n="copyKakao">카카오톡 아이디 복사</button>
@@ -1331,6 +1388,211 @@ document.getElementById('buyBtn').addEventListener('click',function(){
 });
 renderAccess();
 
+/* 입금 신청 · 내 코드 확인 (원터치 승인) */
+var APPLY_API='https://suwonwithking-access.onrender.com/api/apply';
+var APPLY_STATUS_API='https://suwonwithking-access.onrender.com/api/status';
+var APPLY_LABELS={
+ ko:{title:'입금 신청',
+  desc:'입금하신 뒤 입금자명과 휴대폰 번호를 남겨 주세요. 입금이 확인되어 승인되면, 이 페이지에서 같은 정보로 코드를 확인하고 바로 이용할 수 있습니다.',
+  nameLabel:'입금자명',namePh:'입금하신 분 성함',phoneLabel:'휴대폰 번호',phonePh:'010-0000-0000',
+  applyBtn:'입금했어요, 코드 신청',checkBtn:'내 코드 확인',
+  emptyName:'입금자명을 입력해 주세요.',invalidPhone:'휴대폰 번호를 정확히 입력해 주세요.',
+  applying:'신청을 접수하는 중입니다…',checking:'승인 여부를 확인하는 중입니다…',
+  slow:'서버가 깨어나는 중이라 최대 1분 정도 걸릴 수 있습니다. 잠시만 기다려 주세요.',
+  applied:'신청이 접수됐어요. 입금이 확인되어 승인되면, 이 페이지에서 같은 입금자명과 휴대폰 번호로 ‘내 코드 확인’을 눌러 코드를 받을 수 있습니다.',
+  pending:'아직 승인 대기 중입니다. 입금 확인이 끝나면 승인됩니다. 잠시 후 같은 정보로 다시 ‘내 코드 확인’을 눌러 주세요.',
+  approved:'승인됐어요! 아래 코드로 60일 이용권이 활성화됐습니다. 전체 트랙을 바로 들으실 수 있습니다.',
+  approvedNoActivate:'승인됐어요! 코드는 발급됐지만 자동 활성화에 실패했습니다. 아래 접근 코드 입력란에 코드를 입력해 주세요.',
+  notFound:'신청 내역을 찾지 못했습니다. 입금자명과 휴대폰 번호가 신청 때와 같은지 확인해 주세요. 아직 신청 전이라면 먼저 ‘입금했어요, 코드 신청’을 눌러 주세요.',
+  rejected:'신청이 승인되지 않았습니다. 입금 내역을 확인하신 뒤 카카오톡으로 문의해 주세요.',
+  network:'서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+  codeLabel:'내 접근 코드',copyCode:'코드 복사',copiedCode:'접근 코드가 복사됐어요'},
+ en:{title:'Request your code after payment',
+  desc:'After transferring, leave the sender name and mobile number. Once your payment is confirmed and approved, you can check your code on this page with the same details and start listening right away.',
+  nameLabel:'Sender name',namePh:'Name used for the transfer',phoneLabel:'Mobile number',phonePh:'010-0000-0000',
+  applyBtn:"I've paid — request my code",checkBtn:'Check my code',
+  emptyName:'Please enter the sender name.',invalidPhone:'Please enter a valid mobile number.',
+  applying:'Submitting your request…',checking:'Checking approval…',
+  slow:'The server may be waking up, so this can take up to a minute. Please wait.',
+  applied:'Request received. Once your payment is confirmed and approved, tap “Check my code” on this page with the same sender name and mobile number to get your code.',
+  pending:'Still waiting for approval. It will be approved once the payment is confirmed. Please tap “Check my code” again with the same details in a little while.',
+  approved:'Approved! Your 60-day pass is now active with the code below. You can listen to all tracks right away.',
+  approvedNoActivate:'Approved! Your code was issued, but automatic activation failed. Please enter the code in the access code field below.',
+  notFound:'We could not find that request. Please check that the sender name and mobile number match your request. If you have not requested yet, tap “I’ve paid — request my code” first.',
+  rejected:'Your request was not approved. Please check your transfer and ask us on KakaoTalk.',
+  network:'Could not reach the server. Please try again shortly.',
+  codeLabel:'Your access code',copyCode:'Copy code',copiedCode:'Access code copied'},
+ ja:{title:'お振込み後のコード申請',
+  desc:'お振込み後、お振込み名義と携帯番号をご入力ください。入金が確認され承認されると、このページで同じ情報からコードを確認してすぐご利用いただけます。',
+  nameLabel:'お振込み名義',namePh:'振込人のお名前',phoneLabel:'携帯番号',phonePh:'010-0000-0000',
+  applyBtn:'振り込みました・コード申請',checkBtn:'マイコード確認',
+  emptyName:'お振込み名義を入力してください。',invalidPhone:'携帯番号を正確に入力してください。',
+  applying:'申請を受け付け中です…',checking:'承認状況を確認中です…',
+  slow:'サーバーが起動中のため、最大1分ほどかかる場合があります。少々お待ちください。',
+  applied:'申請を受け付けました。入金が確認され承認されると、このページで同じ名義と携帯番号で「マイコード確認」を押してコードを受け取れます。',
+  pending:'まだ承認待ちです。入金確認が終わると承認されます。少し待って、同じ情報で再度「マイコード確認」を押してください。',
+  approved:'承認されました！下記のコードで60日パスが有効になりました。全トラックをすぐお聴きいただけます。',
+  approvedNoActivate:'承認されました！コードは発行されましたが、自動有効化に失敗しました。下のアクセスコード欄にコードを入力してください。',
+  notFound:'申請が見つかりませんでした。名義と携帯番号が申請時と同じかご確認ください。まだ申請していない場合は、先に「振り込みました・コード申請」を押してください。',
+  rejected:'申請は承認されませんでした。お振込み内容をご確認のうえ、カカオトークでお問い合わせください。',
+  network:'サーバーに接続できませんでした。少し待って再試行してください。',
+  codeLabel:'あなたのアクセスコード',copyCode:'コードをコピー',copiedCode:'アクセスコードをコピーしました'},
+ zh:{title:'汇款后申请代码',
+  desc:'汇款后，请留下汇款人姓名和手机号码。确认到账并批准后，即可在本页用相同信息查看代码并立即收听。',
+  nameLabel:'汇款人姓名',namePh:'汇款人姓名',phoneLabel:'手机号码',phonePh:'010-0000-0000',
+  applyBtn:'已汇款，申请代码',checkBtn:'查看我的代码',
+  emptyName:'请输入汇款人姓名。',invalidPhone:'请准确输入手机号码。',
+  applying:'正在提交申请…',checking:'正在确认批准状态…',
+  slow:'服务器正在唤醒，可能需要最多1分钟，请稍候。',
+  applied:'申请已收到。确认到账并批准后，在本页用相同的汇款人姓名和手机号码点击“查看我的代码”即可获取代码。',
+  pending:'仍在等待批准。确认到账后即会批准。请稍后用相同信息再次点击“查看我的代码”。',
+  approved:'已批准！下方代码已激活60天通行证，可立即收听全部音轨。',
+  approvedNoActivate:'已批准！代码已发放，但自动激活失败。请在下方访问代码栏输入代码。',
+  notFound:'未找到申请记录。请确认汇款人姓名和手机号码与申请时一致。如尚未申请，请先点击“已汇款，申请代码”。',
+  rejected:'申请未获批准。请确认汇款记录后通过 KakaoTalk 咨询。',
+  network:'无法连接服务器，请稍后重试。',
+  codeLabel:'您的访问代码',copyCode:'复制代码',copiedCode:'访问代码已复制'}};
+var applyBusy=false, applyMsgKey=null, applyMsgKind='', applyCode=null;
+function applyLb(){return APPLY_LABELS[currentLang]||APPLY_LABELS.ko;}
+function setApplyStatus(kind,key,spin){
+  applyMsgKind=kind;applyMsgKey=key;
+  var el=document.getElementById('applyStatus');
+  el.className='apply-status show'+(kind?' '+kind:'');
+  el.innerHTML=(spin?'<span class="spin" aria-hidden="true"></span>':'');
+  el.appendChild(document.createTextNode(applyLb()[key]||key));
+}
+function renderApply(){
+  var lb=applyLb();
+  document.getElementById('applyTitle').textContent=lb.title;
+  document.getElementById('applyDesc').textContent=lb.desc;
+  document.getElementById('applyNameLabel').textContent=lb.nameLabel;
+  document.getElementById('applyName').placeholder=lb.namePh;
+  document.getElementById('applyPhoneLabel').textContent=lb.phoneLabel;
+  document.getElementById('applyPhone').placeholder=lb.phonePh;
+  document.getElementById('applyBtn').textContent=lb.applyBtn;
+  document.getElementById('applyCheckBtn').textContent=lb.checkBtn;
+  document.getElementById('applyCodeLabel').textContent=lb.codeLabel;
+  document.getElementById('applyCopyBtn').textContent=lb.copyCode;
+  if(applyMsgKey&&!applyBusy)setApplyStatus(applyMsgKind,applyMsgKey,false);
+}
+function applyInputs(){
+  var name=document.getElementById('applyName').value.trim().replace(/\s+/g,' ');
+  var phone=document.getElementById('applyPhone').value.replace(/[^0-9]/g,'');
+  if(!name){setApplyStatus('err','emptyName');document.getElementById('applyName').focus();return null;}
+  if(phone.length<9||phone.length>15){setApplyStatus('err','invalidPhone');document.getElementById('applyPhone').focus();return null;}
+  return {name:name,phone:phone};
+}
+function setApplyBusy(busy){
+  applyBusy=busy;
+  ['applyName','applyPhone','applyBtn','applyCheckBtn'].forEach(function(id){
+    document.getElementById(id).disabled=busy;
+  });
+}
+function postJson(url,payload){
+  var ctrl=('AbortController' in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},90000):null;
+  return fetch(url,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(res){
+    return res.json().catch(function(){return null;}).then(function(data){
+      return {status:res.status,data:data||{}};
+    });
+  }).then(function(r){
+    if(timer)clearTimeout(timer);
+    return r;
+  },function(err){
+    if(timer)clearTimeout(timer);
+    throw err;
+  });
+}
+function extractApplyCode(data){
+  var c=data.code||data.accessCode||data.access_code||
+    (data.application&&(data.application.code||data.application.accessCode))||null;
+  return c?String(c).trim():null;
+}
+function applyStateOf(r){
+  var data=r.data||{};
+  var st=String(data.status||data.state||(data.application&&data.application.status)||'').toLowerCase();
+  var reason=String(data.reason||data.error||'').toLowerCase();
+  var code=extractApplyCode(data);
+  if(st==='rejected'||st==='denied'||st==='declined')return {state:'rejected'};
+  if(code&&(st==='approved'||st==='issued'||st==='active'||st==='completed'||data.approved===true||data.ok===true||r.status<300))
+    return {state:'approved',code:code};
+  if(st==='pending'||st==='waiting'||st==='review'||st==='applied')return {state:'pending'};
+  if(data.found===false||data.exists===false||r.status===404||st==='not_found'||st==='notfound'||st==='none'||reason.indexOf('not found')>=0||reason.indexOf('not_found')>=0)
+    return {state:'notFound'};
+  if(data.ok===true)return {state:'pending'};
+  return {state:'error'};
+}
+function showApplyCode(code){
+  applyCode=code;
+  document.getElementById('applyCodeValue').textContent=code;
+  document.getElementById('applyCodeBox').hidden=false;
+  document.getElementById('accessCode').value=code;
+}
+function activateWithCode(code){
+  return postJson(ACCESS_API,{code:code}).then(function(r){
+    var data=r.data||{};
+    if(data.ok===true){
+      var exp=parseExpiry(data.expiresAt!==undefined?data.expiresAt:(data.expires_at!==undefined?data.expires_at:data.expiry));
+      if(!exp)exp=Date.now()+60*86400000;
+      activateAccess(code,exp,true);
+      showToast(fillTpl(accessLb().success,{date:fmtDateYmd(exp),days:Math.max(0,Math.ceil((exp-Date.now())/86400000))}));
+      return true;
+    }
+    return false;
+  }).catch(function(){return false;});
+}
+function handleApproved(code){
+  showApplyCode(code);
+  return activateWithCode(code).then(function(ok){
+    setApplyStatus(ok?'ok':'err',ok?'approved':'approvedNoActivate');
+  });
+}
+document.getElementById('applyForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(applyBusy)return;
+  var payload=applyInputs();
+  if(!payload)return;
+  setApplyBusy(true);
+  setApplyStatus('','applying',true);
+  document.getElementById('applyStatus').appendChild(document.createTextNode(' '+applyLb().slow));
+  postJson(APPLY_API,payload).then(function(r){
+    var s=applyStateOf(r);
+    if(s.state==='approved')return handleApproved(s.code);
+    if(s.state==='rejected'){setApplyStatus('err','rejected');return;}
+    if(s.state==='pending'||(r.status<300&&r.data.ok!==false)){setApplyStatus('ok','applied');return;}
+    setApplyStatus('err','network');
+  }).catch(function(){
+    setApplyStatus('err','network');
+  }).then(function(){setApplyBusy(false);});
+});
+document.getElementById('applyCheckBtn').addEventListener('click',function(){
+  if(applyBusy)return;
+  var payload=applyInputs();
+  if(!payload)return;
+  setApplyBusy(true);
+  setApplyStatus('','checking',true);
+  document.getElementById('applyStatus').appendChild(document.createTextNode(' '+applyLb().slow));
+  postJson(APPLY_STATUS_API,payload).then(function(r){
+    var s=applyStateOf(r);
+    if(s.state==='approved')return handleApproved(s.code);
+    if(s.state==='pending'){setApplyStatus('','pending');return;}
+    if(s.state==='notFound'){setApplyStatus('err','notFound');return;}
+    if(s.state==='rejected'){setApplyStatus('err','rejected');return;}
+    setApplyStatus('err','network');
+  }).catch(function(){
+    setApplyStatus('err','network');
+  }).then(function(){setApplyBusy(false);});
+});
+document.getElementById('applyCopyBtn').addEventListener('click',function(){
+  if(applyCode)copyText(applyCode,applyLb().copiedCode);
+});
+renderApply();
+
 
 /* 트랙 플레이어 (11트랙 × 4개 언어, 이용권 필요) */
 var TRACK_DUR={
@@ -1704,8 +1966,8 @@ var I18N={
   s3t:"장소에서 재생",s3d:"지도 위 '자동 재생 켜기'를 누르고 걸으세요. 각 지점에 도착하면 트랙이 자동으로 열리고 재생됩니다. 직접 눌러 들어도 됩니다.",
   priceKicker:"가격 안내",priceTitle:"샘플은 무료, 전체본은 한 번의 값으로",priceName:"화성행궁 전체본 (11트랙)",
   p1:"무료 인트로 샘플은 지금 바로 들을 수 있습니다",p2:"트랙당 약 3분 · 총 약 31분, 역사 해설 + 드라마 일화 포함",p3:"언어별 버전 동일 가격",p4:"화성행궁 입장권은 별도입니다",p5:"결제 후 받은 접근 코드를 입력하면 60일간 전체 트랙을 들을 수 있습니다",
-  buy:"접근 코드 입력하기",priceNote:"입금 후 카카오톡으로 연락 주시면 접근 코드를 바로 보내드립니다. 받은 코드를 아래에 입력하세요. 코드는 처음 입력한 날부터 60일간 유효합니다.",
-  payTitle:"입금 안내",payDesc:"아래 계좌로 입금하신 뒤 카카오톡으로 연락 주시면 바로 접근 코드를 보내드립니다.",copyAccount:"계좌번호 복사",kakaoBtn:"카카오톡 문의 · 아이디 tokyolive",kakaoHint:"카카오톡에서 아이디 tokyolive로 친구 추가 후 문의해 주세요. 아래 아이디를 복사해 카카오톡 친구 추가 > 아이디로 추가에서 검색하시면 됩니다. 입금하신 분 성함을 함께 알려 주시면 바로 코드를 보내드립니다.",copyKakao:"카카오톡 아이디 복사",copiedAccount:"계좌번호가 복사됐어요",copiedKakao:"카카오톡 아이디가 복사됐어요",copyFail:"복사에 실패했어요. 길게 눌러 복사해 주세요.",
+  buy:"접근 코드 입력하기",priceNote:"입금 후 아래 신청 폼에 입금자명과 휴대폰 번호를 남겨 주세요. 입금이 확인되어 승인되면 이 페이지에서 같은 정보로 코드를 확인하고 바로 이용할 수 있습니다. 코드는 처음 활성화한 날부터 60일간 유효합니다.",
+  payTitle:"입금 안내",payDesc:"아래 계좌로 입금하신 뒤, 입금자명과 휴대폰 번호를 남겨 코드를 신청해 주세요.",copyAccount:"계좌번호 복사",kakaoBtn:"카카오톡 문의 · 아이디 tokyolive",kakaoHint:"카카오톡에서 아이디 tokyolive로 친구 추가 후 문의해 주세요. 아래 아이디를 복사해 카카오톡 친구 추가 > 아이디로 추가에서 검색하시면 됩니다. 입금·코드 관련 궁금한 점이 있으면 문의해 주세요.",copyKakao:"카카오톡 아이디 복사",copiedAccount:"계좌번호가 복사됐어요",copiedKakao:"카카오톡 아이디가 복사됐어요",copyFail:"복사에 실패했어요. 길게 눌러 복사해 주세요.",
   pubKicker:"안내자 소개",pubTitle:"왜 왕의 목소리인가",brand:"수원위드킹",brandSub:"Suwon with King",heroCaption:"수원 홍보대사 나광열 · 2026년 정조대왕 선발대회 선발자",capSinpungnu:"신풍루 앞 장용영 수위의식",capNaknamheon:"낙남헌 — 과거시험과 양로연이 열리던 곳",priceUnit:"원",pubName:"수원 홍보대사 나광열",pubP1:"안녕하세요, 수원 홍보대사 2026년 정조대왕 선발대회 선발자 나광열입니다. 2026년 선발자로서 2년간 수원시 홍보대사로 활동하며, 정조대왕 능행차와 거둥 행사 등에서 정조대왕 역할을 수행 중입니다. KR컴퍼니 대표이자 수원 로컬 인터넷 언론 정조일보 발행인으로, 수원의 이야기를 시민의 목소리로 전하고 있습니다.",pubP2:"이 오디오가이드는 그 현장의 목소리를 그대로 담습니다. 드라마에서는 이렇게 나왔지만 실제 역사는 이렇습니다 — 왕이 직접 정정해 주는 재미는 수원위드킹에서만 들을 수 있습니다.",badge1:"수원 홍보대사 · 2026년 정조대왕 선발대회 선발자",badge2:"KR컴퍼니 대표",badge3:"정조일보 발행인",linkInsta:"인스타그램 @nayaholive ↗",linkCourse:"코스 다시 보기",footerBrand:"수원위드킹 · Suwon with King",footerP1:"왕의 목소리로 듣는 화성행궁 — 수원 홍보대사, 2026년 정조대왕 선발대회 선발자 나광열의 오디오가이드",footerP2:"인스타그램 <a href='https://www.instagram.com/nayaholive' target='_blank' rel='noopener'>@nayaholive</a>에서도 수원 이야기를 만나실 수 있습니다. 드라마 제목은 각 방송사의 작품이며, 이 페이지는 드라마 장면 사진을 사용하지 않습니다.",altHero:"능행차에서 붉은 양산 아래 정조대왕 복장으로 손을 들어 인사하는 나광열과 혜경궁 홍씨 복장의 행렬",altBongsudang:"화성행궁의 정전 봉수당 전경",altSinpungnu:"신풍루 앞에서 열리는 장용영 수위의식",altNaknamheon:"화성행궁 낙남헌 전경",altKing:"정조대왕 복장의 나광열",ariaLangNav:"언어 선택",ariaSampleSeek:"샘플 재생 위치",ariaMap:"화성행궁 코스 일러스트 지도",docTitle:"수원위드킹 Suwon with King — 왕의 목소리 | 화성행궁 오디오가이드",docDesc:"수원위드킹 Suwon with King — 수원 홍보대사, 2026년 정조대왕 선발대회 선발자 나광열이 직접 안내하는 화성행궁 오디오가이드. 왕의 목소리로 듣는 역사 해설과 드라마 일화."},
  en:{eyebrow:"Hwaseong Haenggung Audio Guide",slogan:"The King's Voice — Hwaseong Haenggung guided by Suwon ambassador Na Gwang-yeol",
   lead:"Hello, I am Na Gwang-yeol, a Suwon ambassador selected in the 2026 King Jeongjo Selection Contest. Not a plaque reading — I tell the stories of eleven places, from Yeomingak and the Eodo to Hwaryeongjeon, in the king's own first-person voice — history and K-drama scenes together.",
@@ -1719,8 +1981,8 @@ var I18N={
   s3t:"Play at each place",s3d:"Tap 'Turn on auto-play' above the map and walk — each track opens and plays automatically as you arrive. You can also press play yourself.",
   priceKicker:"Price",priceTitle:"Free sample, one price for the full tour",priceName:"Full Hwaseong Haenggung tour (11 tracks)",
   p1:"Free intro sample available to play now",p2:"About 3 min per track · 31 min total — history and drama stories",p3:"Same price for every language",p4:"Palace admission ticket sold separately",p5:"Enter the access code from your payment to listen to all tracks for 60 days",
-  buy:"Enter access code",priceNote:"After transferring, message us on KakaoTalk and we will send your access code right away. Enter it below; it stays valid for 60 days from the first day you enter it.",
-  payTitle:"How to pay",payDesc:"Please transfer to the Korean bank account below (Shinhan Bank, Na Gwang-yeol), then message us on KakaoTalk and we will send your access code right away.",copyAccount:"Copy account number",kakaoBtn:"Ask on KakaoTalk · ID tokyolive",kakaoHint:"Add us on KakaoTalk by ID tokyolive to ask questions. Copy the ID below and search it under Add Friends > Add by ID, and tell us the name used for the transfer so we can send your code right away.",copyKakao:"Copy KakaoTalk ID",copiedAccount:"Account number copied",copiedKakao:"KakaoTalk ID copied",copyFail:"Copy failed. Please long-press to copy it.",
+  buy:"Enter access code",priceNote:"After transferring, leave the sender name and mobile number in the form below. Once your payment is confirmed and approved, you can check your code on this page with the same details and start listening right away. The code stays valid for 60 days from first activation.",
+  payTitle:"How to pay",payDesc:"Please transfer to the Korean bank account below (Shinhan Bank, Na Gwang-yeol), then leave the sender name and mobile number to request your code.",copyAccount:"Copy account number",kakaoBtn:"Ask on KakaoTalk · ID tokyolive",kakaoHint:"Add us on KakaoTalk by ID tokyolive to ask questions. Copy the ID below and search it under Add Friends > Add by ID, and ask us anything about payment or your code.",copyKakao:"Copy KakaoTalk ID",copiedAccount:"Account number copied",copiedKakao:"KakaoTalk ID copied",copyFail:"Copy failed. Please long-press to copy it.",
   pubKicker:"Your guide",pubTitle:"Why the King's Voice",brand:"Suwon with King",brandSub:"The King's Voice",heroCaption:"Suwon ambassador Na Gwang-yeol · Selected in the 2026 King Jeongjo Selection Contest",capSinpungnu:"Jangyongyeong guard ceremony before Sinpungnu",capNaknamheon:"Naknamheon — where state exams and elders' feasts were held",priceUnit:"KRW",pubName:"Suwon ambassador Na Gwang-yeol",pubP1:"Hello, I am Na Gwang-yeol, a Suwon ambassador selected in the 2026 King Jeongjo Selection Contest. As the 2026 selectee I serve two years as a Suwon ambassador, playing King Jeongjo in the royal procession and royal outings. As CEO of KR Company and publisher of Jeongjo Ilbo, Suwon's local online newspaper, I share Suwon's stories in the citizens' voice.",pubP2:"This audio guide carries that on-site voice as it is. In the drama it was shown this way, but the real history is this — the fun of the king correcting it himself can only be heard on Suwon with King.",badge1:"Suwon ambassador · 2026 King Jeongjo Selection Contest selectee",badge2:"CEO, KR Company",badge3:"Publisher, Jeongjo Ilbo",linkInsta:"Instagram @nayaholive ↗",linkCourse:"See the course again",footerBrand:"Suwon with King",footerP1:"Hwaseong Haenggung in the King's Voice — an audio guide by Na Gwang-yeol, Suwon ambassador and 2026 King Jeongjo Selection Contest selectee",footerP2:"Find more Suwon stories on Instagram <a href='https://www.instagram.com/nayaholive' target='_blank' rel='noopener'>@nayaholive</a>. Drama titles belong to their broadcasters, and this page uses no drama stills.",altHero:"Na Gwang-yeol in King Jeongjo costume waving under a red parasol in the royal procession, with attendants in Lady Hyegyeong costume",altBongsudang:"Bongsudang, the main hall of Hwaseong Haenggung",altSinpungnu:"Jangyongyeong guard ceremony held before Sinpungnu",altNaknamheon:"Naknamheon at Hwaseong Haenggung",altKing:"Na Gwang-yeol in King Jeongjo costume",ariaLangNav:"Language selection",ariaSampleSeek:"Sample playback position",ariaMap:"Illustrated course map of Hwaseong Haenggung",docTitle:"Suwon with King — The King's Voice | Hwaseong Haenggung Audio Guide",docDesc:"Suwon with King — a Hwaseong Haenggung audio guide personally led by Na Gwang-yeol, Suwon ambassador and 2026 King Jeongjo Selection Contest selectee. History and K-drama stories in the king's voice."},
  ja:{eyebrow:"華城行宮オーディオガイド",slogan:"王の声 — 水原広報大使ナ・グァンヨルが直接ご案内する華城行宮",
   lead:"こんにちは、水原広報大使、2026年正祖大王選抜大会選抜者のナ・グァンヨルです。案内板の説明ではありません。正祖の一人称の声で、与民閣・御道から華寧殿まで十一の場所の物語をお届けします。歴史解説とドラマのあの場面を一緒にお届けします。",
@@ -1734,8 +1996,8 @@ var I18N={
   s3t:"場所で再生",s3d:"地図上の「オート再生をオン」を押して歩いてください。各地点に着くとトラックが自動で開き再生されます。自分で押して聴くこともできます。",
   priceKicker:"価格案内",priceTitle:"サンプルは無料、全編は一度の価格で",priceName:"華城行宮 全編（11トラック）",
   p1:"無料イントロサンプルは今すぐ聴けます",p2:"1トラック約4分・全約41分、歴史解説＋ドラマ逸話",p3:"言語別バージョンも同価格",p4:"華城行宮の入場券は別途です",p5:"お支払い後に受け取ったアクセスコードを入力すると、60日間全トラックを聴けます",
-  buy:"アクセスコードを入力",priceNote:"お振込み後、カカオトークでご連絡いただければアクセスコードをすぐにお送りします。受け取ったコードを下に入力してください。初めて入力した日から60日間有効です。",
-  payTitle:"お支払い案内",payDesc:"下記の韓国・新韓銀行（Shinhan Bank、ナ・グァンヨル名義）の口座へお振込みのうえ、カカオトークでご連絡ください。アクセスコードをすぐにお送りします。",copyAccount:"口座番号をコピー",kakaoBtn:"カカオトークで問い合わせ · ID tokyolive",kakaoHint:"カカオトークでID「tokyolive」を友だち追加してお問い合わせください。下記のIDをコピーして、友だち追加 > IDで追加から検索してください。お振込み名義を教えていただければ、コードをすぐにお送りします。",copyKakao:"カカオトークIDをコピー",copiedAccount:"口座番号をコピーしました",copiedKakao:"カカオトークIDをコピーしました",copyFail:"コピーできませんでした。長押ししてコピーしてください。",
+  buy:"アクセスコードを入力",priceNote:"お振込み後、下の申請フォームにお振込み名義と携帯番号をご入力ください。入金が確認され承認されると、このページで同じ情報からコードを確認してすぐご利用いただけます。コードは初めて有効化した日から60日間有効です。",
+  payTitle:"お支払い案内",payDesc:"下記の韓国・新韓銀行（Shinhan Bank、ナ・グァンヨル名義）の口座へお振込みのうえ、お振込み名義と携帯番号を入力してコードを申請してください。",copyAccount:"口座番号をコピー",kakaoBtn:"カカオトークで問い合わせ · ID tokyolive",kakaoHint:"カカオトークでID「tokyolive」を友だち追加してお問い合わせください。下記のIDをコピーして、友だち追加 > IDで追加から検索してください。お支払いやコードについてご不明な点があればお問い合わせください。",copyKakao:"カカオトークIDをコピー",copiedAccount:"口座番号をコピーしました",copiedKakao:"カカオトークIDをコピーしました",copyFail:"コピーできませんでした。長押ししてコピーしてください。",
   pubKicker:"案内者紹介",pubTitle:"なぜ王の声なのか",brand:"水原ウィズキング",brandSub:"Suwon with King",heroCaption:"水原広報大使 ナ・グァンヨル · 2026年正祖大王選抜大会選抜者",capSinpungnu:"新豊楼前の壮勇営守衛儀式",capNaknamheon:"洛南軒 — 科挙試験と養老宴が開かれた場所",priceUnit:"ウォン",pubName:"水原広報大使 ナ・グァンヨル",pubP1:"こんにちは、水原広報大使、2026年正祖大王選抜大会選抜者のナ・グァンヨルです。2026年の選抜者として2年間水原市広報大使を務め、正祖大王陵行次や行幸行事などで正祖大王役を担っています。KRカンパニー代表であり、水原ローカルインターネット新聞・正祖日報の発行人として、水原の物語を市民の声で伝えています。",pubP2:"このオーディオガイドは、その現場の声をそのまま届けます。ドラマではこう描かれましたが、実際の歴史はこうです — 王が直接訂正してくれる楽しさは、水原ウィズキングでしか聴けません。",badge1:"水原広報大使 · 2026年正祖大王選抜大会選抜者",badge2:"KRカンパニー代表",badge3:"正祖日報発行人",linkInsta:"Instagram @nayaholive ↗",linkCourse:"コースをもう一度見る",footerBrand:"水原ウィズキング · Suwon with King",footerP1:"王の声で聴く華城行宮 — 水原広報大使、2026年正祖大王選抜大会選抜者ナ・グァンヨルのオーディオガイド",footerP2:"Instagram <a href='https://www.instagram.com/nayaholive' target='_blank' rel='noopener'>@nayaholive</a>でも水原の物語をお届けしています。ドラマのタイトルは各放送局の作品であり、このページはドラマの場面写真を使用していません。",altHero:"陵行次で赤い日傘の下、正祖大王の衣装で手を挙げて挨拶するナ・グァンヨルと、恵慶宮洪氏の衣装の行列",altBongsudang:"華城行宮の正殿・奉寿堂の全景",altSinpungnu:"新豊楼の前で開かれる壮勇営守衛儀式",altNaknamheon:"華城行宮・洛南軒の全景",altKing:"正祖大王の衣装のナ・グァンヨル",ariaLangNav:"言語選択",ariaSampleSeek:"サンプル再生位置",ariaMap:"華城行宮コースのイラスト地図",docTitle:"水原ウィズキング Suwon with King — 王の声 | 華城行宮オーディオガイド",docDesc:"水原ウィズキング — 水原広報大使、2026年正祖大王選抜大会選抜者ナ・グァンヨルが直接ご案内する華城行宮オーディオガイド。王の声で聴く歴史解説とドラマの逸話。"},
  zh:{eyebrow:"华城行宫语音导览",slogan:"国王之声 — 水原宣传大使罗光烈亲自导览华城行宫",
   lead:"您好，我是水原宣传大使、2026年正祖大王选拔大会入选者罗光烈。这不是解说牌的朗读。我以正祖第一人称的声音，讲述从与民阁·御道到华宁殿十一个地点的故事——历史解说与韩剧中的那一幕相伴。",
@@ -1749,8 +2011,8 @@ var I18N={
   s3t:"在地点播放",s3d:"点击地图上方的“开启自动播放”后步行即可，到达每个地点时音轨会自动打开并播放，也可以自己点击收听。",
   priceKicker:"价格说明",priceTitle:"试听免费，完整版一次付费",priceName:"华城行宫完整版（11条音轨）",
   p1:"免费开场试听现已可播放",p2:"每条约3分钟·共约31分钟，历史解说＋电视剧故事",p3:"各语言版本同价",p4:"华城行宫门票另行购买",p5:"输入付款后收到的访问代码，60天内可收听全部音轨",
-  buy:"输入访问代码",priceNote:"汇款后通过 KakaoTalk 联系我们，我们会立即发送访问代码。请在下方输入收到的代码，自首次输入之日起60天内有效。",
-  payTitle:"付款说明",payDesc:"请汇款至下方韩国新韩银行（Shinhan Bank，户名罗光烈）账户，然后通过 KakaoTalk 联系我们，我们会立即发送访问代码。",copyAccount:"复制账号",kakaoBtn:"KakaoTalk 咨询 · ID tokyolive",kakaoHint:"请在 KakaoTalk 以 ID tokyolive 添加好友后咨询。复制下方 ID，在添加好友 > 按 ID 添加中搜索，并告知汇款人姓名，我们会立即发送代码。",copyKakao:"复制 KakaoTalk ID",copiedAccount:"账号已复制",copiedKakao:"KakaoTalk ID 已复制",copyFail:"复制失败，请长按复制。",
+  buy:"输入访问代码",priceNote:"汇款后，请在下方申请表单中留下汇款人姓名和手机号码。确认到账并批准后，即可在本页用相同信息查看代码并立即收听。代码自首次激活之日起60天内有效。",
+  payTitle:"付款说明",payDesc:"请汇款至下方韩国新韩银行（Shinhan Bank，户名罗光烈）账户，然后留下汇款人姓名和手机号码申请代码。",copyAccount:"复制账号",kakaoBtn:"KakaoTalk 咨询 · ID tokyolive",kakaoHint:"请在 KakaoTalk 以 ID tokyolive 添加好友后咨询。复制下方 ID，在添加好友 > 按 ID 添加中搜索，如对付款或代码有疑问，欢迎咨询。",copyKakao:"复制 KakaoTalk ID",copiedAccount:"账号已复制",copiedKakao:"KakaoTalk ID 已复制",copyFail:"复制失败，请长按复制。",
   pubKicker:"导览者介绍",pubTitle:"为什么是国王之声",brand:"水原与王",brandSub:"Suwon with King",heroCaption:"水原宣传大使罗光烈 · 2026年正祖大王选拔大会入选者",capSinpungnu:"新丰楼前的壮勇营守卫仪式",capNaknamheon:"洛南轩 — 曾举行科举考试与养老宴之地",priceUnit:"韩元",pubName:"水原宣传大使罗光烈",pubP1:"您好，我是水原宣传大使、2026年正祖大王选拔大会入选者罗光烈。作为2026年入选者，我将担任两年水原市宣传大使，在正祖大王陵行次与行幸活动中扮演正祖大王。作为KR公司代表、水原本地网络媒体《正祖日报》发行人，我以市民的声音讲述水原的故事。",pubP2:"本语音导览原样承载那份现场之声。电视剧中是这样演的，但真实历史是这样——国王亲自纠正的乐趣，只有在“水原与王”才能听到。",badge1:"水原宣传大使 · 2026年正祖大王选拔大会入选者",badge2:"KR公司代表",badge3:"《正祖日报》发行人",linkInsta:"Instagram @nayaholive ↗",linkCourse:"再次查看路线",footerBrand:"水原与王 · Suwon with King",footerP1:"以国王之声聆听华城行宫 — 水原宣传大使、2026年正祖大王选拔大会入选者罗光烈的语音导览",footerP2:"在 Instagram <a href='https://www.instagram.com/nayaholive' target='_blank' rel='noopener'>@nayaholive</a> 也能看到更多水原故事。电视剧名称归各广播公司所有，本页不使用电视剧剧照。",altHero:"陵行次中，罗光烈身着正祖大王服饰在红伞下挥手致意，身旁是惠庆宫洪氏服饰的队伍",altBongsudang:"华城行宫正殿奉寿堂全景",altSinpungnu:"在新丰楼前举行的壮勇营守卫仪式",altNaknamheon:"华城行宫洛南轩全景",altKing:"身着正祖大王服饰的罗光烈",ariaLangNav:"语言选择",ariaSampleSeek:"试听播放位置",ariaMap:"华城行宫路线插画地图",docTitle:"水原与王 Suwon with King — 国王之声 | 华城行宫语音导览",docDesc:"水原与王 — 水原宣传大使、2026年正祖大王选拔大会入选者罗光烈亲自导览的华城行宫语音导览。以国王之声聆听历史解说与电视剧故事。"}
 };
 var LANG_MSG={ko:null,en:"English audio is ready — the free sample plays now, and all 11 tracks unlock with your access code.",
@@ -1780,6 +2042,7 @@ document.querySelectorAll('.langs button').forEach(function(btn){
     setTrackLanguage(lang);
     updateGpsText();
     renderAccess();
+    renderApply();
     if(LANG_MSG[lang])showToast(LANG_MSG[lang]);
   });
 });
